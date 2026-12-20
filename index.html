@@ -37,14 +37,12 @@ tailwind.config = {
   .water-glass{transition:all .2s ease;cursor:pointer}
   .water-glass.filled{background:linear-gradient(180deg,#06b6d4,#0891b2);border-color:#22d3ee}
   .water-glass:hover{transform:scale(1.15)}
-  .progress-photo{width:100%;height:160px;object-fit:cover;border-radius:12px;border:2px solid #374151}
-  .progress-photo.compare{border-color:#f59e0b}
+  .progress-photo{width:100%;height:140px;object-fit:cover;border-radius:12px;border:2px solid #374151}
   #installPwaBtn{animation:slide-up .4s ease-out}
 </style>
 </head>
 <body class="bg-obsidian text-gray-100 min-h-screen pb-24 selection:bg-gold selection:text-black">
 
-<!-- Header -->
 <header class="sticky top-0 z-40 bg-obsidian/90 backdrop-blur-md border-b border-gray-800/80 px-4 py-3">
   <div class="max-w-lg mx-auto flex items-center justify-between">
     <div class="flex items-center gap-2.5">
@@ -60,15 +58,12 @@ tailwind.config = {
   </div>
 </header>
 
-<!-- Floating Install Button -->
 <button id="installPwaBtn" onclick="triggerInstall()" class="hidden fixed bottom-24 left-1/2 -translate-x-1/2 z-40 px-5 py-3 rounded-2xl bg-gradient-to-r from-gold to-amber-600 text-black font-black text-sm shadow-2xl gold-border-glow flex items-center gap-2 hover:scale-105 transition"><i class="fa-solid fa-download"></i><span>ثبّت التطبيق</span></button>
 
 <main class="max-w-lg mx-auto px-4 pt-4 space-y-5">
 
-<!-- ============ TAB 1: HOME ============ -->
+<!-- TAB 1: HOME -->
 <section id="tab-home" class="tab-panel active space-y-4">
-
-  <!-- Coach Hub -->
   <div class="bg-gradient-to-br from-card via-[#141926] to-obsidian rounded-2xl p-4 border border-cyan/30 cyan-border-glow space-y-3">
     <div class="flex items-center gap-3.5">
       <div onclick="cycleCoachBriefing()" class="cursor-pointer shrink-0 w-16 h-16 rounded-2xl bg-obsidian border-2 border-gold/70 flex items-center justify-center overflow-hidden shadow-lg">
@@ -97,10 +92,7 @@ tailwind.config = {
     </div>
   </div>
 
-  <!-- Player Profile -->
   <div class="bg-card rounded-2xl p-4 border border-gray-800 relative overflow-hidden gold-border-glow">
-    <div class="absolute -top-10 -left-10 w-32 h-32 bg-gold/10 rounded-full blur-2xl pointer-events-none"></div>
-    <div class="absolute -bottom-10 -right-10 w-32 h-32 bg-cyan/10 rounded-full blur-2xl pointer-events-none"></div>
     <div class="flex items-start justify-between relative z-10">
       <div class="flex items-center gap-3">
         <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-gray-800 to-gray-950 border-2 border-gold flex flex-col items-center justify-center"><span class="text-[10px] text-gray-400 font-bold leading-none">LVL</span><span class="text-2xl font-black text-gold leading-tight" id="playerLevel">1</span></div>
@@ -123,7 +115,6 @@ tailwind.config = {
     </div>
   </div>
 
-  <!-- Water Tracker -->
   <div class="bg-card rounded-2xl p-4 border border-blue-500/30 space-y-3">
     <div class="flex items-center justify-between"><h3 class="text-sm font-black text-blue-400 flex items-center gap-2"><i class="fa-solid fa-droplet"></i> شرب الماء</h3><span id="waterVolumeDisplay" class="text-xs font-black text-blue-400">0 / 3.5 لتر</span></div>
     <div id="waterGlassesGrid" class="grid grid-cols-7 gap-1.5"></div>
@@ -134,19 +125,16 @@ tailwind.config = {
     </div>
   </div>
 
-  <!-- Daily Quests -->
   <div class="space-y-2.5">
     <div class="flex items-center justify-between px-1"><h3 class="text-sm font-black text-white flex items-center gap-2"><i class="fa-solid fa-scroll text-cyan"></i> المهام اليومية</h3><span class="text-[11px] font-bold text-gray-400"><span id="questsDoneCount">0</span>/5</span></div>
     <div id="dailyQuestsList" class="space-y-2"></div>
   </div>
 
-  <!-- Journal -->
   <div class="bg-card rounded-2xl p-4 border border-purple-500/30 space-y-2.5">
     <div class="flex items-center justify-between"><h3 class="text-sm font-black text-purple-400 flex items-center gap-2"><i class="fa-solid fa-pen-fancy"></i> دفتر اليوم</h3><span id="journalSavedIndicator" class="text-[10px] text-gray-500">يُحفظ تلقائياً</span></div>
     <textarea id="journalInput" oninput="saveJournal()" rows="3" placeholder="اكتب إحساسك اليوم..." class="w-full bg-obsidian border border-gray-700 focus:border-purple-500 rounded-xl px-3 py-2 text-xs text-white outline-none resize-none"></textarea>
   </div>
 
-  <!-- Weekly Boss -->
   <div class="bg-gradient-to-br from-red-950/60 via-card to-card rounded-2xl p-4 border border-red-900/60">
     <div class="flex items-start justify-between gap-3">
       <div><span class="inline-flex items-center gap-1 text-[10px] font-black text-red-400 bg-red-950/80 border border-red-800/60 px-2 py-0.5 rounded-full mb-1.5"><i class="fa-solid fa-skull"></i> قتال الزعيم</span><h4 class="text-sm font-black text-white">تحدي كسر الأرقام</h4><p class="text-xs text-gray-300 mt-1">زد الوزن في 3 تمارين + التزم 5 أيام تمرين.</p></div>
@@ -160,7 +148,7 @@ tailwind.config = {
   </div>
 </section>
 
-<!-- ============ TAB 2: WORKOUT ============ -->
+<!-- TAB 2: WORKOUT -->
 <section id="tab-workout" class="tab-panel space-y-4">
   <div class="bg-card rounded-2xl p-3 border border-cyan/30 cyan-border-glow sticky top-16 z-30">
     <div class="flex items-center justify-between gap-2">
@@ -189,24 +177,20 @@ tailwind.config = {
   </div>
 </section>
 
-<!-- ============ TAB 3: DIET + BUDGET MEAL PLANNER ============ -->
+<!-- TAB 3: DIET -->
 <section id="tab-diet" class="tab-panel space-y-4">
-
-  <!-- Protein -->
   <div class="bg-card rounded-2xl p-4 border border-gray-800 cyan-border-glow">
     <div class="flex justify-between items-center mb-2"><div><p class="text-xs text-gray-400 font-bold">عداد البروتين</p><h3 class="text-2xl font-black text-white mt-0.5"><span id="dietProteinVal" class="text-cyan">0</span> <span class="text-sm text-gray-400">/ 135 جم</span></h3></div><div class="flex gap-1.5"><button onclick="addExtraProtein(10)" class="px-2.5 py-1.5 rounded-xl bg-cyan/15 border border-cyan/30 text-cyan text-xs font-bold">+10</button><button onclick="addExtraProtein(-10)" class="px-2.5 py-1.5 rounded-xl bg-gray-800 border border-gray-700 text-gray-300 text-xs font-bold">-10</button></div></div>
     <div class="w-full h-3 bg-gray-900 rounded-full overflow-hidden border border-gray-700"><div id="proteinProgressBar" class="h-full bg-gradient-to-r from-cyan to-emerald-400 rounded-full transition-all duration-300" style="width:0%"></div></div>
   </div>
 
-  <!-- Meals -->
   <div class="space-y-2.5">
     <h3 class="text-sm font-black text-white flex items-center gap-2 px-1"><i class="fa-solid fa-utensils text-gold"></i> الوجبات (وزن نيء)</h3>
     <div id="mealsContainer" class="space-y-2.5"></div>
   </div>
 
-  <!-- 🆕 BUDGET MEAL PLANNER -->
   <div class="bg-card rounded-2xl p-4 border border-gold/40 space-y-3">
-    <h3 class="text-sm font-black text-gold flex items-center gap-2"><i class="fa-solid fa-calculator"></i> مصمم الوجبات الشهرية (حسب ميزانيتك)</h3>
+    <h3 class="text-sm font-black text-gold flex items-center gap-2"><i class="fa-solid fa-calculator"></i> مصمم الوجبات الشهرية</h3>
     <div class="flex gap-2 items-end">
       <div class="flex-1">
         <label class="text-[10px] text-gray-400 font-bold block mb-1">الميزانية الشهرية (جنيه)</label>
@@ -217,23 +201,20 @@ tailwind.config = {
     <div id="mealPlanResult" class="space-y-2 text-xs"></div>
   </div>
 
-  <!-- 🆕 EGYPT PRICE SEARCH -->
   <div class="bg-card rounded-2xl p-4 border border-cyan/40 space-y-3">
     <h3 class="text-sm font-black text-cyan flex items-center gap-2"><i class="fa-solid fa-magnifying-glass-dollar"></i> بحث أسعار المنتجات المصرية</h3>
-    <p class="text-[10px] text-gray-400">أسعار ديسمبر 2026 (بوابة الأسعار الحكومية + مصراوي + الأهرام)</p>
+    <p class="text-[10px] text-gray-400">أسعار ديسمبر 2026</p>
     <div class="relative">
       <i class="fa-solid fa-magnifying-glass text-gray-500 text-xs absolute right-3 top-1/2 -translate-y-1/2"></i>
-      <input type="text" id="priceSearchInput" oninput="searchEgyptPrices()" placeholder="ابحث: فراخ، بيض، أرز، زيت، عدس، جبن..." class="w-full bg-obsidian border border-gray-700 focus:border-cyan rounded-xl pr-8 pl-3 py-2 text-xs text-white outline-none">
+      <input type="text" id="priceSearchInput" oninput="searchEgyptPrices()" placeholder="ابحث: فراخ، بيض، أرز، زيت، عدس..." class="w-full bg-obsidian border border-gray-700 focus:border-cyan rounded-xl pr-8 pl-3 py-2 text-xs text-white outline-none">
     </div>
     <div id="priceSearchResults" class="space-y-1.5 max-h-48 overflow-y-auto pr-1"></div>
   </div>
-
 </section>
 
-<!-- ============ TAB 4: RANKS + PROGRESS PHOTOS ============ -->
+<!-- TAB 4: RANKS & PROGRESS -->
 <section id="tab-ranks" class="tab-panel space-y-4">
 
-  <!-- 🆕 PROGRESS PHOTOS -->
   <div class="bg-card rounded-2xl p-4 border border-purple-500/40 space-y-3">
     <div class="flex items-center justify-between">
       <h3 class="text-sm font-black text-purple-400 flex items-center gap-2"><i class="fa-solid fa-camera"></i> صور التقدم (كل أسبوعين)</h3>
@@ -250,13 +231,11 @@ tailwind.config = {
     <div id="progressAnalysisBox" class="hidden bg-obsidian border border-cyan/30 rounded-xl p-3 text-xs text-gray-200 leading-relaxed"></div>
   </div>
 
-  <!-- Share Card -->
   <button onclick="generateShareCard()" class="w-full bg-gradient-to-r from-gold via-amber-500 to-cyan rounded-2xl p-4 border-2 border-gold/50 hover:scale-[1.02] transition shadow-xl flex items-center justify-between gap-3">
     <div class="text-right"><h3 class="text-sm font-black text-black">📸 بطاقة مشاركة التقدم</h3><p class="text-[11px] text-black/70 mt-0.5">صدّر إنجازك كصورة PNG</p></div>
     <div class="w-12 h-12 rounded-xl bg-black/20 flex items-center justify-center text-black"><i class="fa-solid fa-share-nodes text-xl"></i></div>
   </button>
 
-  <!-- Measurements -->
   <div class="bg-card rounded-2xl p-4 border border-gray-800 space-y-3">
     <h3 class="text-sm font-black text-white flex items-center gap-2"><i class="fa-solid fa-weight-scale text-cyan"></i> تحديث القياسات</h3>
     <div class="grid grid-cols-2 gap-2.5">
@@ -270,28 +249,16 @@ tailwind.config = {
     <div class="pt-2 border-t border-gray-800"><p class="text-[11px] font-bold text-gray-400 mb-2">سجل القياسات:</p><div id="measurementsLog" class="space-y-1.5 max-h-36 overflow-y-auto pr-1"></div></div>
   </div>
 
-  <!-- PR Log -->
   <div class="bg-card rounded-2xl p-4 border border-gold/30 space-y-3">
     <div class="flex items-center justify-between"><h3 class="text-sm font-black text-gold flex items-center gap-2"><i class="fa-solid fa-crown"></i> سجل الأوزان والـ PRs</h3><span id="prCountBadge" class="text-[10px] font-black bg-gold/15 text-gold px-2 py-0.5 rounded-full border border-gold/30">0 PR</span></div>
     <div id="exercisePrLogContainer" class="space-y-2 max-h-60 overflow-y-auto pr-1"></div>
   </div>
 
-  <!-- Rank Ladder -->
   <div class="bg-card rounded-2xl p-4 border border-gray-800 space-y-3">
     <h3 class="text-sm font-black text-gold flex items-center gap-2"><i class="fa-solid fa-trophy"></i> شجرة الرتب</h3>
     <div id="rankLadderContainer" class="space-y-2"></div>
   </div>
 
-  <!-- Install Guide -->
-  <div class="bg-gradient-to-br from-gray-900 to-card rounded-2xl p-4 border border-gold/30 space-y-2 text-xs text-gray-300">
-    <h4 class="font-black text-gold flex items-center gap-2"><i class="fa-solid fa-mobile-screen-button"></i> تثبيت التطبيق بضغطة</h4>
-    <p><strong class="text-white">1. ارفع الملف</strong> على <strong>Netlify Drop</strong> (اسحب الملف → رابط جاهز في ثوانٍ) أو <strong>GitHub Pages</strong>.</p>
-    <p><strong class="text-white">2. افتح الرابط</strong> على تليفونك — هيظهر زر <strong class="text-gold">"ثبّت التطبيق"</strong> في الأسفل تلقائياً.</p>
-    <p><strong class="text-white">3. اضغط الزر</strong> → Add to Home Screen. خلاص، بقى App كامل على شاشتك.</p>
-    <p class="text-emerald-400 text-[11px]">✓ كل بياناتك (XP، أوزان، صور، دفتر يوم) تتخزن محلياً — شغّال 100% بدون إنترنت.</p>
-  </div>
-
-  <!-- Diagnostics -->
   <div class="bg-card rounded-2xl p-4 border border-cyan/30 space-y-3">
     <div class="flex items-center justify-between"><h3 class="text-sm font-black text-cyan flex items-center gap-2"><i class="fa-solid fa-stethoscope"></i> فحص النظام</h3><span id="diagnosticsStatusBadge" class="text-[10px] font-black bg-emerald-950 text-emerald-400 border border-emerald-700/60 px-2 py-0.5 rounded-full">سليم 100%</span></div>
     <p id="diagnosticsDetails" class="text-[11px] text-gray-400">جاري الفحص...</p>
@@ -324,11 +291,9 @@ tailwind.config = {
   </div>
 </div>
 
-<!-- Toast & Modal -->
 <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 bg-gray-900 border border-gold text-gold px-4 py-2 rounded-full text-xs font-black shadow-2xl opacity-0 pointer-events-none transition-all duration-300 flex items-center gap-2"><i class="fa-solid fa-sparkles"></i><span id="toastText">+50 XP</span></div>
 <div id="confirmModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4" onclick="handleBackdropClose(event,'confirmModal',closeConfirmModal)"><div class="bg-card border border-gray-700 rounded-2xl p-5 max-w-xs w-full text-center space-y-4" onclick="event.stopPropagation()"><div class="w-12 h-12 rounded-full bg-gold/15 text-gold flex items-center justify-center mx-auto text-xl"><i class="fa-solid fa-triangle-exclamation"></i></div><div><h4 id="modalTitle" class="text-base font-black text-white">تأكيد</h4><p id="modalDesc" class="text-xs text-gray-400 mt-1">هل أنت متأكد؟</p></div><div class="flex gap-2"><button id="modalConfirmBtn" class="flex-1 py-2.5 rounded-xl bg-gold text-black font-black text-xs">نعم</button><button onclick="closeConfirmModal()" class="flex-1 py-2.5 rounded-xl bg-gray-800 text-gray-300 font-bold text-xs">إلغاء</button></div></div></div>
 
-<!-- Bottom Nav -->
 <nav class="fixed bottom-0 left-0 right-0 z-40 bg-obsidian/95 backdrop-blur-md border-t border-gray-800/90 px-2 pb-safe">
   <div class="max-w-lg mx-auto grid grid-cols-4 h-16">
     <button onclick="switchTab('home')" data-tab="home" class="nav-btn active flex flex-col items-center justify-center gap-1 text-gold"><i class="fa-solid fa-shield-halved text-lg"></i><span class="text-[10px] font-bold">اللاعب</span></button>
@@ -339,21 +304,20 @@ tailwind.config = {
 </nav>
 
 <script>
-// ===== DATA =====
 const RANKS = [
   { level:1, name:'Recruit', minXP:0, maxXP:1000, reward:'بداية كسر الكسل' },
   { level:2, name:'Vanguard', minXP:1000, maxXP:2500, reward:'التزام أسبوعين' },
   { level:3, name:'Iron', minXP:2500, maxXP:4500, reward:'وجبة مفتوحة' },
   { level:4, name:'Cyber', minXP:4500, maxXP:7000, reward:'بروز الكتف والذراع' },
   { level:5, name:'Apex', minXP:7000, maxXP:10000, reward:'صغر الخصر 3–5 سم' },
-  { level:6, name:'TITANIUM', minXP:10000, maxXP:999999, reward:'🏆 الجسم المشرخ' },
+  { level:6, name:'TITANIUM', minXP:10000, maxXP:999999, reward:'🏆 الجسم المشرخ' }
 ];
 const DAILY_QUESTS = [
   { id:'q_workout', title:'إتمام تمرين اليوم', desc:'RIR 0–1 بأداء سليم', xp:50, icon:'fa-dumbbell', color:'text-gold' },
   { id:'q_protein', title:'تحقيق 120–150 جم بروتين', desc:'التزام بالوجبات', xp:40, icon:'fa-drumstick-bite', color:'text-cyan' },
   { id:'q_water', title:'شرب 3.5 لتر ماء', desc:'ترطيب العضلات', xp:20, icon:'fa-droplet', color:'text-blue-400' },
   { id:'q_steps', title:'المشي 10,000 خطوة', desc:'حرق بدون إجهاد', xp:20, icon:'fa-shoe-prints', color:'text-emerald-400' },
-  { id:'q_sleep', title:'النوم 7–8 ساعات', desc:'الاستشفاء والبناء', xp:20, icon:'fa-moon', color:'text-purple-400' },
+  { id:'q_sleep', title:'النوم 7–8 ساعات', desc:'الاستشفاء والبناء', xp:20, icon:'fa-moon', color:'text-purple-400' }
 ];
 const WORKOUT_DAYS = [
   { id:'upper', label:'السبت', name:'UPPER', title:'اليوم 1: UPPER', subtitle:'صدر + ظهر + كتف + ذراع',
@@ -364,8 +328,9 @@ const WORKOUT_DAYS = [
       { id:'u4', name:'T-Bar Row Machine', ar:'سماكة ظهر', sets:'2 عمل', reps:'6–10', rir:'1', rest:'2.5–3د', yt:'t+bar+row+proper+form' },
       { id:'u5', name:'Cable Lateral Raises', ar:'كتف جانبي', sets:'3 عمل', reps:'10–15', rir:'0', rest:'1.5–2د', yt:'cable+lateral+raise' },
       { id:'u6', name:'Bayesian Cable Curl', ar:'باي - إطالة', sets:'2 عمل', reps:'8–12', rir:'0', rest:'1.5–2د', yt:'bayesian+cable+curl' },
-      { id:'u7', name:'Rope Triceps Pushdown', ar:'ترايسبس', sets:'2 عمل', reps:'8–12', rir:'0', rest:'1.5–2د', yt:'rope+triceps+pushdown' },
-    ]},
+      { id:'u7', name:'Rope Triceps Pushdown', ar:'ترايسبس', sets:'2 عمل', reps:'8–12', rir:'0', rest:'1.5–2د', yt:'rope+triceps+pushdown' }
+    ]
+  },
   { id:'lower', label:'الأحد', name:'LOWER', title:'اليوم 2: LOWER', subtitle:'فخذ + ضامة + سمانة + بطن',
     exercises:[
       { id:'l1', name:'Hack Squat Machine', ar:'فخذ أمامي', sets:'2 عمل', reps:'6–10', rir:'1', rest:'3د', yt:'hack+squat+machine' },
@@ -373,8 +338,9 @@ const WORKOUT_DAYS = [
       { id:'l3', name:'Leg Extension', ar:'رفرفة أمامي', sets:'2 عمل', reps:'10–12', rir:'0', rest:'2د', yt:'leg+extension' },
       { id:'l4', name:'Adductors Machine', ar:'الضامة', sets:'2 عمل', reps:'8–12', rir:'0–1', rest:'2د', yt:'adductor+machine' },
       { id:'l5', name:'Standing Calf Raises', ar:'سمانة', sets:'3 عمل', reps:'10–15', rir:'0', rest:'1.5–2د', yt:'standing+calf+raise' },
-      { id:'l6', name:'Cable Abs Crunches', ar:'بطن علوي', sets:'3 عمل', reps:'10–15', rir:'0–1', rest:'1.5د', yt:'cable+abs+crunch' },
-    ]},
+      { id:'l6', name:'Cable Abs Crunches', ar:'بطن علوي', sets:'3 عمل', reps:'10–15', rir:'0–1', rest:'1.5د', yt:'cable+abs+crunch' }
+    ]
+  },
   { id:'push', label:'الثلاثاء', name:'PUSH', title:'اليوم 3: PUSH', subtitle:'صدر + كتف + ترايسبس',
     exercises:[
       { id:'p1', name:'Flat Machine Chest Press', ar:'صدر وسط', sets:'2 عمل', reps:'6–10', rir:'1', rest:'2.5–3د', yt:'flat+machine+chest+press' },
@@ -382,8 +348,9 @@ const WORKOUT_DAYS = [
       { id:'p3', name:'Shoulder Press Machine', ar:'كتف أمامي', sets:'2 عمل', reps:'6–10', rir:'1', rest:'2–3د', yt:'shoulder+press+machine' },
       { id:'p4', name:'Lateral Raises Machine', ar:'كتف جانبي', sets:'3 عمل', reps:'10–15', rir:'0', rest:'1.5د', yt:'lateral+raise+machine' },
       { id:'p5', name:'Overhead Rope Extension', ar:'تراي - إطالة', sets:'2 عمل', reps:'8–12', rir:'0', rest:'1.5–2د', yt:'overhead+rope+triceps' },
-      { id:'p6', name:'Decline Cable Fly', ar:'تفتيح سفلي', sets:'2 عمل', reps:'10–12', rir:'0', rest:'1.5–2د', yt:'decline+cable+fly' },
-    ]},
+      { id:'p6', name:'Decline Cable Fly', ar:'تفتيح سفلي', sets:'2 عمل', reps:'10–12', rir:'0', rest:'1.5–2د', yt:'decline+cable+fly' }
+    ]
+  },
   { id:'pull', label:'الأربعاء', name:'PULL', title:'اليوم 4: PULL + FOREARMS', subtitle:'ظهر + كتف خلفي + باي + سواعد',
     exercises:[
       { id:'pl1', name:'SA Cable Lat Row', ar:'مجص فردي', sets:'2 عمل', reps:'8–12', rir:'1–0', rest:'2د', yt:'single+arm+cable+lat+row' },
@@ -392,8 +359,9 @@ const WORKOUT_DAYS = [
       { id:'pl4', name:'Cable Y Raises', ar:'كتف خلفي + ترابيس', sets:'2 عمل', reps:'10–15', rir:'0', rest:'1.5د', yt:'cable+y+raise' },
       { id:'pl5', name:'Reverse Pec Deck', ar:'عزل كتف خلفي', sets:'2 عمل', reps:'10–15', rir:'0', rest:'1.5د', yt:'reverse+pec+deck' },
       { id:'pl6', name:'DB Preacher Curl', ar:'بايسبس', sets:'2 عمل', reps:'8–12', rir:'0', rest:'1.5–2د', yt:'preacher+curl' },
-      { id:'pl7', name:'Cable Reverse Curl', ar:'سواعد علوية', sets:'3 عمل', reps:'8–12', rir:'0', rest:'1.5د', yt:'cable+reverse+curl' },
-    ]},
+      { id:'pl7', name:'Cable Reverse Curl', ar:'سواعد علوية', sets:'3 عمل', reps:'8–12', rir:'0', rest:'1.5د', yt:'cable+reverse+curl' }
+    ]
+  },
   { id:'legs', label:'الخميس', name:'LEGS', title:'اليوم 5: LEGS + FOREARMS', subtitle:'أرجل خلفية + سواعد + بطن سفلي',
     exercises:[
       { id:'lg1', name:'Romanian Deadlift', ar:'فخذ خلفي', sets:'2 عمل', reps:'6–10', rir:'1–2', rest:'3د', yt:'romanian+deadlift' },
@@ -401,18 +369,16 @@ const WORKOUT_DAYS = [
       { id:'lg3', name:'Smith Hip Thrust', ar:'مؤخرة', sets:'2 عمل', reps:'8–12', rir:'0–1', rest:'2–3د', yt:'smith+hip+thrust' },
       { id:'lg4', name:'DB Wrist Flexion', ar:'سواعد داخلية', sets:'3 عمل', reps:'10–12', rir:'0', rest:'1.5د', yt:'db+wrist+flexion' },
       { id:'lg5', name:'Smith Standing Calf Raises', ar:'سمانة', sets:'3 عمل', reps:'10–12', rir:'0', rest:'1.5د', yt:'smith+standing+calf' },
-      { id:'lg6', name:'Hanging Leg Raises', ar:'بطن سفلي', sets:'3 عمل', reps:'10–15', rir:'0–1', rest:'1.5د', yt:'hanging+leg+raise' },
-    ]}
+      { id:'lg6', name:'Hanging Leg Raises', ar:'بطن سفلي', sets:'3 عمل', reps:'10–15', rir:'0–1', rest:'1.5د', yt:'hanging+leg+raise' }
+    ]
+  }
 ];
 const MEALS = [
   { id:'m1', name:'الفطار', desc:'3 بيضات مسلوقة + 1 رغيف بلدي + خيار وطماطم', protein:24, icon:'fa-egg' },
   { id:'m2', name:'الغداء', desc:'5 أيام: 150جم بانيه نيء مشوي | يومان: 200جم كبد وقوانص + أرز + سلطة', protein:45, icon:'fa-drumstick-bite' },
   { id:'m3', name:'سناك بروتين', desc:'100جم فول أو عدس (جاف) + نصف رغيف', protein:22, icon:'fa-seedling' },
-  { id:'m4', name:'العشاء', desc:'150جم جبنة قريش + كمون + خيار', protein:28, icon:'fa-cheese' },
+  { id:'m4', name:'العشاء', desc:'150جم جبنة قريش + كمون + خيار', protein:28, icon:'fa-cheese' }
 ];
-
-// ===== EGYPT PRICES (Dec 2026) =====
-// Sources: Masrawy 19/12/2026, ElBalad 16/12/2026, AlMasryAlyoum 20/12/2026, AgriPrice.gov.eg
 const EGYPT_PRICES = [
   { name:'فراخ بيضاء (مزرعة)', nameEn:'chicken', price:67, unit:'كجم', proteinPer100g:22, note:'سعر المزرعة' },
   { name:'فراخ بلدي (مستهلك)', nameEn:'baladi chicken', price:130, unit:'كجم', proteinPer100g:20, note:'متوسط' },
@@ -422,18 +388,17 @@ const EGYPT_PRICES = [
   { name:'أرز معبأ', nameEn:'rice', price:35, unit:'كجم', proteinPer100g:7, note:'سائب ≈ 28ج' },
   { name:'فول معبأ', nameEn:'foul', price:64, unit:'كجم', proteinPer100g:26, note:'سائب ≈ 54ج' },
   { name:'عدس معبأ', nameEn:'lentils', price:72, unit:'كجم', proteinPer100g:25, note:'أرخص بروتين نباتي' },
-  { name:'زيت عباد الشمس', nameEn:'sunflower oil', price:114, unit:'لتر', proteinPer100g:0, note:''' },
+  { name:'زيت عباد الشمس', nameEn:'sunflower oil', price:114, unit:'لتر', proteinPer100g:0, note:'متوسط' },
   { name:'زيت ذرة', nameEn:'corn oil', price:132, unit:'لتر', proteinPer100g:0, note:'أغلى' },
-  { name:'سكر معبأ', nameEn:'sugar', price:35.5, unit:'كجم', proteinPer100g:0, note:''' },
-  { name:'دقيق معبأ', nameEn:'flour', price:29.5, unit:'كجم', proteinPer100g:10, note:''' },
-  { name:'مكرونة سائبة', nameEn:'pasta', price:29, unit:'كجم', proteinPer100g:12, note:''' },
+  { name:'سكر معبأ', nameEn:'sugar', price:35.5, unit:'كجم', proteinPer100g:0, note:'متوسط' },
+  { name:'دقيق معبأ', nameEn:'flour', price:29.5, unit:'كجم', proteinPer100g:10, note:'متوسط' },
+  { name:'مكرونة سائبة', nameEn:'pasta', price:29, unit:'كجم', proteinPer100g:12, note:'سائب' },
   { name:'جبن أبيض', nameEn:'white cheese', price:161, unit:'كجم', proteinPer100g:17, note:'قريش أرخص' },
   { name:'جبن رومي', nameEn:'roumy cheese', price:334, unit:'كجم', proteinPer100g:25, note:'غالي' },
-  { name:'لبن سائب', nameEn:'milk', price:35.5, unit:'كجم', proteinPer100g:3.4, note:''' },
-  { name:'مسلى صناعي', nameEn:'ghee', price:115, unit:'كجم', proteinPer100g:0, note:''' },
+  { name:'لبن سائب', nameEn:'milk', price:35.5, unit:'كجم', proteinPer100g:3.4, note:'سائب' },
+  { name:'مسلى صناعي', nameEn:'ghee', price:115, unit:'كجم', proteinPer100g:0, note:'متوسط' }
 ];
 
-// ===== STATE =====
 const STORAGE_KEY = 'titanium_5x_rpg_state_v3';
 const defaultState = {
   xp:0, streak:0, soundEnabled:true, soundPack:'rpg',
@@ -446,8 +411,8 @@ const defaultState = {
   geminiApiKey:'', coachBriefingIndex:0,
   coachChat:[{ role:'coach', text:'أهلاً يا بطل! أنا الكوتش التيتانيوم. اسألني عن التنشيف، RIR، السواعد، أو الميزانية.' }],
   measurementsLog:[{ date:'البداية', weight:72.0, bf:20, waist:84, arm:35 }],
-  progressPhotos:[], // { id, date, dataUrl, note }
-  mealPlan:null,
+  progressPhotos:[],
+  mealPlan:null
 };
 
 let state = loadState();
@@ -460,19 +425,23 @@ function loadState() {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) {
       const old = localStorage.getItem('titanium_5x_rpg_state_v2');
-      if (old) { const p = JSON.parse(old); return { ...structuredClone(defaultState), ...p }; }
+      if (old) { const p = JSON.parse(old); return Object.assign({}, structuredClone(defaultState), p); }
       return structuredClone(defaultState);
     }
     const parsed = JSON.parse(raw);
-    return { ...structuredClone(defaultState), ...parsed,
-      questsDone:parsed?.questsDone||{}, exercisesDone:parsed?.exercisesDone||{},
-      exerciseWeights:parsed?.exerciseWeights||{}, exerciseRir:parsed?.exerciseRir||{},
-      exerciseHistory:parsed?.exerciseHistory||{}, mealsDone:parsed?.mealsDone||{},
-      journalNotes:parsed?.journalNotes||{}, dailyHistory:parsed?.dailyHistory||{},
-      progressPhotos:Array.isArray(parsed?.progressPhotos)?parsed.progressPhotos:[],
-      coachChat:Array.isArray(parsed?.coachChat)&&parsed.coachChat.length?parsed.coachChat:structuredClone(defaultState.coachChat),
-      measurementsLog:Array.isArray(parsed?.measurementsLog)&&parsed.measurementsLog.length?parsed.measurementsLog:structuredClone(defaultState.measurementsLog)
-    };
+    return Object.assign({}, structuredClone(defaultState), parsed, {
+      questsDone: parsed.questsDone || {},
+      exercisesDone: parsed.exercisesDone || {},
+      exerciseWeights: parsed.exerciseWeights || {},
+      exerciseRir: parsed.exerciseRir || {},
+      exerciseHistory: parsed.exerciseHistory || {},
+      mealsDone: parsed.mealsDone || {},
+      journalNotes: parsed.journalNotes || {},
+      dailyHistory: parsed.dailyHistory || {},
+      progressPhotos: Array.isArray(parsed.progressPhotos) ? parsed.progressPhotos : [],
+      coachChat: Array.isArray(parsed.coachChat) && parsed.coachChat.length ? parsed.coachChat : structuredClone(defaultState.coachChat),
+      measurementsLog: Array.isArray(parsed.measurementsLog) && parsed.measurementsLog.length ? parsed.measurementsLog : structuredClone(defaultState.measurementsLog)
+    });
   } catch(e) { return structuredClone(defaultState); }
 }
 function saveState() {
@@ -480,13 +449,14 @@ function saveState() {
   catch(e) { showToast('⚠️ التخزين ممتلئ — احذف صور قديمة'); }
 }
 
-// ===== PWA =====
 function initPWA() {
-  const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><defs><linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#06b6d4"/></linearGradient></defs><rect width="192" height="192" rx="40" fill="#0a0a0c"/><circle cx="96" cy="96" r="76" fill="none" stroke="url(#g)" stroke-width="6"/><path d="M96 40 L120 80 L96 92 L72 80 Z" fill="#f59e0b"/><path d="M96 152 L72 112 L96 100 L120 112 Z" fill="#06b6d4"/><text x="96" y="108" text-anchor="middle" font-size="22" font-weight="900" fill="#fbbf24" font-family="Arial">5X</text></svg>`;
-  const iconUrl = 'data:image/svg+xml;base64,' + btoa(svgIcon);
+  const svgIcon = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><defs><linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#06b6d4"/></linearGradient></defs><rect width="192" height="192" rx="40" fill="#0a0a0c"/><circle cx="96" cy="96" r="76" fill="none" stroke="url(#g)" stroke-width="6"/><path d="M96 40 L120 80 L96 92 L72 80 Z" fill="#f59e0b"/><path d="M96 152 L72 112 L96 100 L120 112 Z" fill="#06b6d4"/><text x="96" y="108" text-anchor="middle" font-size="22" font-weight="900" fill="#fbbf24" font-family="Arial">5X</text></svg>';
+  const iconUrl = 'data:image/svg+xml;utf8,' + encodeURIComponent(svgIcon);
+  const baseUrl = window.location.href.split('#')[0].split('?')[0];
   const manifest = {
+    id: baseUrl,
     name:'TITANIUM-5X: Apex Recomp RPG', short_name:'TITANIUM-5X',
-    start_url:window.location.href, scope:'./', display:'standalone',
+    start_url: baseUrl, scope: baseUrl, display:'standalone',
     background_color:'#0a0a0c', theme_color:'#0a0a0c', orientation:'portrait',
     lang:'ar', dir:'rtl',
     icons:[
@@ -505,58 +475,65 @@ function initPWA() {
     apple.href = iconUrl;
   } catch(e) {}
 }
-window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredInstallPrompt = e; document.getElementById('installPwaBtn')?.classList.remove('hidden'); });
-window.addEventListener('appinstalled', () => { deferredInstallPrompt = null; document.getElementById('installPwaBtn')?.classList.add('hidden'); showToast('🎉 تم تثبيت التطبيق!'); });
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault(); deferredInstallPrompt = e;
+  const b = document.getElementById('installPwaBtn'); if (b) b.classList.remove('hidden');
+});
+window.addEventListener('appinstalled', () => {
+  deferredInstallPrompt = null;
+  const b = document.getElementById('installPwaBtn'); if (b) b.classList.add('hidden');
+  showToast('🎉 تم تثبيت التطبيق!');
+});
 async function triggerInstall() {
   if (!deferredInstallPrompt) { showToast('📱 من قائمة المتصفح ← Add to Home Screen'); return; }
   deferredInstallPrompt.prompt();
-  const { outcome } = await deferredInstallPrompt.userChoice;
-  if (outcome === 'accepted') { deferredInstallPrompt = null; document.getElementById('installPwaBtn')?.classList.add('hidden'); }
+  const res = await deferredInstallPrompt.userChoice;
+  if (res && res.outcome === 'accepted') {
+    deferredInstallPrompt = null;
+    const b = document.getElementById('installPwaBtn'); if (b) b.classList.add('hidden');
+  }
 }
 
-// ===== INTERACTIVE SOUNDS =====
-function triggerHaptic(p) { try { navigator?.vibrate?.(p); } catch(e){} }
+function triggerHaptic(p) { try { if (navigator && navigator.vibrate) navigator.vibrate(p); } catch(e){} }
 function playSound(type) {
   if (!state.soundEnabled || typeof Tone === 'undefined') return;
   try {
     if (Tone.context.state !== 'running') Tone.start();
     const minimal = state.soundPack === 'minimal';
     const synth = new Tone.Synth({
-      oscillator:{ type: minimal?'sine':(type==='levelup'||type==='pr'?'triangle':'sawtooth') },
-      envelope:{ attack:.01, decay:minimal?.09:.16, sustain:.04, release:.22 }
+      oscillator:{ type: minimal ? 'sine' : ((type==='levelup'||type==='pr') ? 'triangle' : 'sawtooth') },
+      envelope:{ attack:0.01, decay: minimal ? 0.09 : 0.16, sustain:0.04, release:0.22 }
     }).toDestination();
     synth.volume.value = minimal ? -10 : -4;
     const now = Tone.now();
-    switch(type) {
-      case 'check': synth.triggerAttackRelease('C5','16n',now); synth.triggerAttackRelease('G5','16n',now+.08); triggerHaptic(18); break;
-      case 'uncheck': synth.triggerAttackRelease('G4','16n',now); triggerHaptic(10); break;
-      case 'pr': synth.triggerAttackRelease('E5','16n',now); synth.triggerAttackRelease('G#5','16n',now+.07); synth.triggerAttackRelease('B5','8n',now+.14); triggerHaptic([30,40,60]); break;
-      case 'levelup': synth.triggerAttackRelease('C5','8n',now); synth.triggerAttackRelease('E5','8n',now+.1); synth.triggerAttackRelease('G5','8n',now+.2); synth.triggerAttackRelease('C6','4n',now+.3); triggerHaptic([50,50,100]); break;
-      case 'timer': synth.triggerAttackRelease('A5','8n',now); synth.triggerAttackRelease('A5','8n',now+.18); triggerHaptic([120,80,120]); break;
-      case 'water': synth.triggerAttackRelease('D5','16n',now); synth.triggerAttackRelease('F5','16n',now+.06); triggerHaptic(15); break;
-      case 'whoosh': synth.triggerAttackRelease('C4','32n',now); synth.triggerAttackRelease('E4','32n',now+.03); triggerHaptic(8); break;
-      case 'pop': synth.triggerAttackRelease('G5','32n',now); triggerHaptic(10); break;
-      case 'error': synth.triggerAttackRelease('B3','16n',now); triggerHaptic([40,20,40]); break;
-    }
+    if (type==='check') { synth.triggerAttackRelease('C5','16n',now); synth.triggerAttackRelease('G5','16n',now+0.08); triggerHaptic(18); }
+    else if (type==='uncheck') { synth.triggerAttackRelease('G4','16n',now); triggerHaptic(10); }
+    else if (type==='pr') { synth.triggerAttackRelease('E5','16n',now); synth.triggerAttackRelease('G#5','16n',now+0.07); synth.triggerAttackRelease('B5','8n',now+0.14); triggerHaptic([30,40,60]); }
+    else if (type==='levelup') { synth.triggerAttackRelease('C5','8n',now); synth.triggerAttackRelease('E5','8n',now+0.1); synth.triggerAttackRelease('G5','8n',now+0.2); synth.triggerAttackRelease('C6','4n',now+0.3); triggerHaptic([50,50,100]); }
+    else if (type==='timer') { synth.triggerAttackRelease('A5','8n',now); synth.triggerAttackRelease('A5','8n',now+0.18); triggerHaptic([120,80,120]); }
+    else if (type==='water') { synth.triggerAttackRelease('D5','16n',now); synth.triggerAttackRelease('F5','16n',now+0.06); triggerHaptic(15); }
+    else if (type==='whoosh') { synth.triggerAttackRelease('C4','32n',now); synth.triggerAttackRelease('E4','32n',now+0.03); triggerHaptic(8); }
+    else if (type==='pop') { synth.triggerAttackRelease('G5','32n',now); triggerHaptic(10); }
+    else if (type==='error') { synth.triggerAttackRelease('B3','16n',now); triggerHaptic([40,20,40]); }
   } catch(e) {}
 }
 function toggleSound() { state.soundEnabled=!state.soundEnabled; saveState(); updateSoundIcon(); if(state.soundEnabled) playSound('check'); showToast(state.soundEnabled?'تم تشغيل الصوت':'تم كتم الصوت'); }
-function cycleSoundPack() { state.soundPack=state.soundPack==='rpg'?'minimal':'rpg'; saveState(); updateSoundIcon(); playSound('check'); showToast(state.soundPack==='rpg'?'🎮 Arcade RPG':'🎵 Minimal'); }
+function cycleSoundPack() { state.soundPack = state.soundPack==='rpg' ? 'minimal' : 'rpg'; saveState(); updateSoundIcon(); playSound('check'); showToast(state.soundPack==='rpg'?'🎮 Arcade RPG':'🎵 Minimal'); }
 function updateSoundIcon() {
   const i=document.getElementById('soundIcon'), b=document.getElementById('soundPackBtn');
-  if(i) i.className=state.soundEnabled?'fa-solid fa-volume-high text-xs text-gold':'fa-solid fa-volume-xmark text-xs text-gray-500';
-  if(b) b.textContent=state.soundEnabled?(state.soundPack==='rpg'?'RPG':'MIN'):'OFF';
+  if(i) i.className = state.soundEnabled ? 'fa-solid fa-volume-high text-xs text-gold' : 'fa-solid fa-volume-xmark text-xs text-gray-500';
+  if(b) b.textContent = state.soundEnabled ? (state.soundPack==='rpg'?'RPG':'MIN') : 'OFF';
 }
 
-// ===== TOAST / MODAL =====
 function showToast(msg) {
   const t=document.getElementById('toast'); if(!t) return;
-  document.getElementById('toastText').textContent=msg;
-  t.classList.remove('opacity-0','pointer-events-none','-translate-y-2'); t.classList.add('opacity-100','translate-y-0');
+  const tt=document.getElementById('toastText'); if(tt) tt.textContent=msg;
+  t.classList.remove('opacity-0','pointer-events-none','-translate-y-2');
+  t.classList.add('opacity-100','translate-y-0');
   clearTimeout(window._toastTimer);
   window._toastTimer=setTimeout(()=>{ t.classList.remove('opacity-100','translate-y-0'); t.classList.add('opacity-0','pointer-events-none'); },2200);
 }
-function handleBackdropClose(e,id,fn) { if(e.target?.id===id) fn(); }
+function handleBackdropClose(e,id,fn) { if(e && e.target && e.target.id===id) fn(); }
 function openConfirmModal(a) {
   pendingConfirmAction=a;
   const t=document.getElementById('modalTitle'), d=document.getElementById('modalDesc');
@@ -565,37 +542,28 @@ function openConfirmModal(a) {
   else { t.textContent='أسبوع جديد؟'; d.textContent='تصفير إتمام التمارين والزعيم.'; }
   const m=document.getElementById('confirmModal'); m.classList.remove('hidden'); m.classList.add('flex');
 }
-function closeConfirmModal() { const m=document.getElementById('confirmModal'); m.classList.add('hidden'); m.classList.remove('flex'); pendingConfirmAction=null; }
-document.getElementById('modalConfirmBtn').addEventListener('click',()=>{
-  if(pendingConfirmAction==='newDay'){
-    const key=new Date().toISOString().slice(0,10);
-    const done=Object.values(state.questsDone).filter(Boolean).length;
-    state.dailyHistory[key]={ quests:done, protein:getDailyProteinTotal(), water:state.waterMl };
-    if(done>=3) state.streak++;
-    state.questsDone={}; state.mealsDone={}; state.extraProtein=0; state.waterMl=0; state.exercisesDone={};
-    showToast('☀️ يوم جديد!');
-  } else if(pendingConfirmAction==='factoryReset'){ state=structuredClone(defaultState); showToast('🧹 تم التصفير'); }
-  else { state.exercisesDone={}; state.bossDefeated=false; state.questsDone={}; state.mealsDone={}; state.extraProtein=0; state.waterMl=0; showToast('🔥 أسبوع جديد!'); }
-  saveState(); renderAll(); closeConfirmModal();
-});
+function closeConfirmModal() {
+  const m=document.getElementById('confirmModal'); m.classList.add('hidden'); m.classList.remove('flex');
+  pendingConfirmAction=null;
+}
 
-// ===== WATER =====
 function renderWater() {
   const g=document.getElementById('waterGlassesGrid'), d=document.getElementById('waterVolumeDisplay'), hw=document.getElementById('homeWater');
   if(!g) return;
   const filled=Math.min(14,Math.ceil((state.waterMl||0)/250));
   let html='';
-  for(let i=0;i<14;i++) html+=`<div class="water-glass ${i<filled?'filled':''} aspect-square rounded-lg border-2 border-gray-700 flex items-center justify-center" onclick="setWater(${(i+1)*250})">${i<filled?'<i class="fa-solid fa-droplet text-white text-[10px]"></i>':''}</div>`;
+  for(let i=0;i<14;i++) {
+    html += '<div class="water-glass '+(i<filled?'filled':'')+' aspect-square rounded-lg border-2 border-gray-700 flex items-center justify-center" onclick="setWater('+((i+1)*250)+')">'+(i<filled?'<i class="fa-solid fa-droplet text-white text-[10px]"></i>':'')+'</div>';
+  }
   g.innerHTML=html;
   const litres=((state.waterMl||0)/1000).toFixed(2);
-  if(d) d.textContent=`${litres} / 3.5 لتر`;
+  if(d) d.textContent=litres+' / 3.5 لتر';
   if(hw) hw.textContent=litres;
 }
 function addWater(ml){ state.waterMl=Math.min(3500,(state.waterMl||0)+ml); saveState(); renderWater(); playSound('water'); if(state.waterMl>=3500) showToast('💧 وصلت هدف الماء!'); }
 function setWater(ml){ state.waterMl=ml; saveState(); renderWater(); playSound('water'); }
 function resetWater(){ state.waterMl=0; saveState(); renderWater(); showToast('تم تصفير الماء'); }
 
-// ===== JOURNAL =====
 function renderJournal(){ const i=document.getElementById('journalInput'); if(i) i.value=state.journalNotes[new Date().toISOString().slice(0,10)]||''; }
 function saveJournal(){
   const i=document.getElementById('journalInput'); if(!i) return;
@@ -606,30 +574,10 @@ function saveJournal(){
   if(ind){ ind.textContent='✓ تم الحفظ'; ind.className='text-[10px] text-emerald-400'; clearTimeout(window._jT); window._jT=setTimeout(()=>{ ind.textContent='يُحفظ تلقائياً'; ind.className='text-[10px] text-gray-500'; },1500); }
 }
 
-// ===== BUDGET MEAL PLANNER =====
 function generateMealPlan() {
-  const budget = parseFloat(document.getElementById('budgetInput').value) || 2000;
-  // Target: ~135g protein/day for 30 days = 4050g protein/month
-  // Strategy: chicken (cheapest protein/kilo), eggs, foul, lentils, rice, oil, veg surplus
-  // Prices per kg (from EGYPT_PRICES)
-  const chickenPrice = 67; // farm chicken per kg (raw)
-  const eggPrice = 5.0; // per egg
-  const foulPrice = 54; // loose foul per kg
-  const lentilPrice = 72; // packaged lentils per kg
-  const ricePrice = 28; // loose rice per kg
-  const oilPrice = 114; // per liter
-  const vegSurplus = 200;
-
-  // Allocate: 3kg chicken/month (150g × 5 days × 4 weeks = 3000g) -> 3 × 67 = 201
-  // 2kg liver/gizzard approx 100/kg -> 200
-  // 1.5kg foul -> 81
-  // 1kg lentils -> 72
-  // 5kg rice -> 140
-  // 2L oil -> 228
-  // 30 eggs -> 150
-  // veg -> 200
-  // Total approx = 201+200+81+72+140+228+150+200 = 1272
-  // Remaining budget goes to buffer / protein powder / extra meat
+  const inp=document.getElementById('budgetInput');
+  const budget = parseFloat(inp ? inp.value : 2000) || 2000;
+  const chickenPrice = 67, eggPrice = 5.0, foulPrice = 54, lentilPrice = 72, ricePrice = 28, oilPrice = 114, vegSurplus = 200;
   const basePlan = [
     { item:'فراخ بيضاء (3 كجم/شهر)', qty:'3 كجم', cost: 3*chickenPrice, protein: 3*1000*0.22, note:'150جم نيء × 5 أيام/أسبوع' },
     { item:'كبد وقوانص (2 كجم)', qty:'2 كجم', cost: 200, protein: 2000*0.20, note:'يومان/أسبوع' },
@@ -638,63 +586,54 @@ function generateMealPlan() {
     { item:'بيض (30 بيضة)', qty:'30 بيضة', cost: 30*eggPrice, protein: 30*6, note:'≈ 6جم بروتين/بيضة' },
     { item:'أرز سائب (5 كجم)', qty:'5 كجم', cost: 5*ricePrice, protein: 5000*0.07, note:'كربوهيدرات' },
     { item:'زيت عباد شمس (2 لتر)', qty:'2 لتر', cost: 2*oilPrice, protein: 0, note:'دهون صحية' },
-    { item:'خضار وسلطة (فائض)', qty:'شهري', cost: vegSurplus, protein: 0, note:'فيتامينات وألياف' },
+    { item:'خضار وسلطة (فائض)', qty:'شهري', cost: vegSurplus, protein: 0, note:'فيتامينات وألياف' }
   ];
   const totalCost = basePlan.reduce((s,i)=>s+i.cost,0);
   const totalProtein = basePlan.reduce((s,i)=>s+i.protein,0);
   const remaining = budget - totalCost;
   const dailyProtein = Math.round(totalProtein/30);
-
-  let html = `<div class="bg-obsidian rounded-xl p-3 border border-gold/30 space-y-2">
-    <p class="font-black text-gold">📋 خطة شهرية لميزانية ${budget.toLocaleString()} جنيه</p>
-    <p class="text-[11px] text-gray-400">التكلفة الأساسية: ${Math.round(totalCost).toLocaleString()} جنيه — المتبقي: ${Math.round(remaining).toLocaleString()} جنيه</p>
-    <div class="space-y-1">`;
+  let html = '<div class="bg-obsidian rounded-xl p-3 border border-gold/30 space-y-2">'
+    + '<p class="font-black text-gold">📋 خطة شهرية لميزانية '+budget.toLocaleString()+' جنيه</p>'
+    + '<p class="text-[11px] text-gray-400">التكلفة الأساسية: '+Math.round(totalCost).toLocaleString()+' جنيه — المتبقي: '+Math.round(remaining).toLocaleString()+' جنيه</p>'
+    + '<div class="space-y-1">';
   basePlan.forEach(i=>{
-    html += `<div class="flex justify-between items-center bg-card/60 rounded-lg px-2.5 py-1.5 border border-gray-800">
-      <div><span class="font-bold text-white">${i.item}</span><span class="text-[10px] text-gray-400 mr-1">${i.note}</span></div>
-      <span class="font-black text-cyan">${Math.round(i.cost)} ج</span>
-    </div>`;
+    html += '<div class="flex justify-between items-center bg-card/60 rounded-lg px-2.5 py-1.5 border border-gray-800">'
+      + '<div><span class="font-bold text-white">'+i.item+'</span><span class="text-[10px] text-gray-400 mr-1">'+i.note+'</span></div>'
+      + '<span class="font-black text-cyan">'+Math.round(i.cost)+' ج</span></div>';
   });
-  html += `</div>
-    <p class="text-[11px] ${dailyProtein>=120?'text-emerald-400':'text-gold'} font-bold">≈ ${dailyProtein} جم بروتين/يوم (الهدف 135 جم)</p>
-    ${remaining>0?`<p class="text-[11px] text-emerald-400">✓ فائض ${Math.round(remaining)} جنيه — أضف بروتين إضافي أو خضار.</p>`:`<p class="text-[11px] text-red-400">⚠️ الميزانية أقل من الخطة الأساسية — قلل الكميات.</p>`}
-  </div>`;
-
-  document.getElementById('mealPlanResult').innerHTML = html;
-  state.mealPlan = { budget, plan: basePlan, totalCost, totalProtein };
+  html += '</div>'
+    + '<p class="text-[11px] '+(dailyProtein>=120?'text-emerald-400':'text-gold')+' font-bold">≈ '+dailyProtein+' جم بروتين/يوم (الهدف 135 جم)</p>'
+    + (remaining>0 ? '<p class="text-[11px] text-emerald-400">✓ فائض '+Math.round(remaining)+' جنيه — أضف بروتين إضافي أو خضار.</p>' : '<p class="text-[11px] text-red-400">⚠️ الميزانية أقل من الخطة الأساسية — قلل الكميات.</p>')
+    + '</div>';
+  const res=document.getElementById('mealPlanResult'); if(res) res.innerHTML = html;
+  state.mealPlan = { budget:budget, plan:basePlan, totalCost:totalCost, totalProtein:totalProtein };
   saveState();
-  playSound('check');
 }
 
-// ===== EGYPT PRICE SEARCH =====
 function searchEgyptPrices() {
-  const q = (document.getElementById('priceSearchInput')?.value||'').trim().toLowerCase();
+  const inp=document.getElementById('priceSearchInput');
+  const q = (inp ? inp.value : '').trim().toLowerCase();
   const box = document.getElementById('priceSearchResults');
   if(!box) return;
-  const filtered = EGYPT_PRICES.filter(p =>
-    !q || p.name.toLowerCase().includes(q) || p.nameEn.includes(q)
-  );
+  const filtered = EGYPT_PRICES.filter(p => !q || p.name.toLowerCase().includes(q) || p.nameEn.includes(q));
   if(!filtered.length) { box.innerHTML = '<p class="text-xs text-gray-500 text-center py-2">لا نتائج — جرب: فراخ، بيض، أرز، زيت، عدس</p>'; return; }
   box.innerHTML = filtered.map(p=>{
-    const proteinPerEGP = p.proteinPer100g > 0 ? (p.proteinPer100g/100 / p.price * 1000).toFixed(1) : '-';
-    return `<div class="flex items-center justify-between bg-obsidian rounded-lg px-2.5 py-2 border border-gray-800 text-xs">
-      <div><span class="font-bold text-white">${p.name}</span><span class="text-[10px] text-gray-400 mr-1">${p.note}</span></div>
-      <div class="text-left"><span class="font-black text-gold">${p.price} ج</span><span class="text-[9px] text-gray-500 block">/${p.unit}</span></div>
-    </div>`;
+    return '<div class="flex items-center justify-between bg-obsidian rounded-lg px-2.5 py-2 border border-gray-800 text-xs">'
+      + '<div><span class="font-bold text-white">'+p.name+'</span><span class="text-[10px] text-gray-400 mr-1">'+p.note+'</span></div>'
+      + '<div class="text-left"><span class="font-black text-gold">'+p.price+' ج</span><span class="text-[9px] text-gray-500 block">/'+p.unit+'</span></div></div>';
   }).join('');
 }
 
-// ===== PROGRESS PHOTOS =====
 function addProgressPhoto(event) {
-  const file = event.target?.files?.[0];
+  const file = event && event.target && event.target.files ? event.target.files[0] : null;
   if(!file) return;
   if(file.size > 2*1024*1024) { showToast('⚠️ الصورة أكبر من 2MB — اضغطها أولاً'); playSound('error'); event.target.value=''; return; }
   const reader = new FileReader();
   reader.onload = () => {
     const dataUrl = String(reader.result||'');
     const date = new Date().toLocaleDateString('ar-EG', {year:'numeric',month:'short',day:'numeric'});
-    state.progressPhotos.push({ id:'p_'+Date.now(), date, dataUrl, note:'' });
-    state.progressPhotos = state.progressPhotos.slice(-12); // keep last 12
+    state.progressPhotos.push({ id:'p_'+Date.now(), date:date, dataUrl:dataUrl, note:'' });
+    state.progressPhotos = state.progressPhotos.slice(-12);
     saveState(); renderProgressPhotos();
     playSound('check'); showToast('📸 تم حفظ الصورة');
   };
@@ -707,20 +646,19 @@ function renderProgressPhotos() {
   const badge = document.getElementById('photoCountBadge');
   if(!container) return;
   const photos = state.progressPhotos || [];
-  if(badge) badge.textContent = `${photos.length} صورة`;
+  if(badge) badge.textContent = photos.length + ' صورة';
   if(!photos.length) {
-    container.innerHTML = `<p class="text-xs text-gray-500 col-span-2 text-center py-3">ارفع صورتك الأولى كل أسبوعين — الكوتش هيحلل تقدمك.</p>`;
+    container.innerHTML = '<p class="text-xs text-gray-500 col-span-2 text-center py-3">ارفع صورتك الأولى كل أسبوعين — الكوتش هيحلل تقدمك.</p>';
     return;
   }
-  // Show last 4 photos, newest first
-  const recent = [...photos].reverse().slice(0,4);
-  container.innerHTML = recent.map((p,i)=>`
-    <div class="relative">
-      <img src="${p.dataUrl}" class="progress-photo" alt="progress">
-      <span class="absolute top-1 right-1 text-[9px] bg-black/70 text-gold px-1.5 py-0.5 rounded">${p.date}</span>
-      ${i===0?'<span class="absolute bottom-1 left-1 text-[9px] bg-gold text-black font-black px-1.5 py-0.5 rounded">الأحدث</span>':''}
-    </div>
-  `).join('');
+  const recent = photos.slice().reverse().slice(0,4);
+  container.innerHTML = recent.map((p,i)=>(
+    '<div class="relative">'
+    + '<img src="'+p.dataUrl+'" class="progress-photo" alt="progress">'
+    + '<span class="absolute top-1 right-1 text-[9px] bg-black/70 text-gold px-1.5 py-0.5 rounded">'+p.date+'</span>'
+    + (i===0 ? '<span class="absolute bottom-1 left-1 text-[9px] bg-gold text-black font-black px-1.5 py-0.5 rounded">الأحدث</span>' : '')
+    + '</div>'
+  )).join('');
 }
 
 function analyzeProgressPhotos() {
@@ -729,7 +667,7 @@ function analyzeProgressPhotos() {
   if(!box) return;
   if(photos.length < 2) {
     box.classList.remove('hidden');
-    box.innerHTML = `📸 <strong>محتاج صورتين على الأقل</strong> عشان أقارن. ارفع صورة جديدة بعد أسبوعين من أول صورة.`;
+    box.innerHTML = '📸 <strong>محتاج صورتين على الأقل</strong> عشان أقارن. ارفع صورة جديدة بعد أسبوعين من أول صورة.';
     playSound('error'); return;
   }
   const first = photos[0], last = photos[photos.length-1];
@@ -737,34 +675,30 @@ function analyzeProgressPhotos() {
   const wDelta = log.length>=2 ? (log[0].weight - log[log.length-1].weight).toFixed(1) : '0';
   const bfDelta = log.length>=2 ? (log[0].bf - log[log.length-1].bf).toFixed(1) : '0';
   const waistDelta = log.length>=2 ? (log[0].waist - log[log.length-1].waist).toFixed(1) : '0';
-
-  let verdict = '';
+  let verdict = '📊 <strong>ثبات نسبي</strong> — راجع السعرات والـ RIR.';
   if(parseFloat(bfDelta) > 0 && parseFloat(waistDelta) > 0) verdict = '🔥 <strong>دهون بتنزل!</strong> استمر على نفس النظام.';
-  else if(parseFloat(wDelta) > 0 && parseFloat(bfDelta) <= 0) verdict = '💪 <strong>عضل بيزيد!</strong> وزنك زاد بس الدهون ثابتة/نازلة — ده Recomp مثالي.';
+  else if(parseFloat(wDelta) > 0 && parseFloat(bfDelta) <= 0) verdict = '💪 <strong>عضل بيزيد!</strong> Recomp مثالي.';
   else if(parseFloat(wDelta) < 0 && parseFloat(bfDelta) > 0) verdict = '⚠️ <strong>خسارة عضل محتملة</strong> — زود البروتين وقلل الكارديو.';
-  else verdict = '📊 <strong>ثبات نسبي</strong> — راجع السعرات والـ RIR.';
-
   box.classList.remove('hidden');
-  box.innerHTML = `🤖 <strong>تحليل الكوتش بين ${first.date} و ${last.date}:</strong><br>
-    الوزن: ${wDelta>0?'+':''}${wDelta} كجم | الدهون: ${bfDelta>0?'+':''}${bfDelta}% | الخصر: ${waistDelta>0?'+':''}${waistDelta} سم<br>
-    <span class="text-cyan">${verdict}</span><br>
-    <span class="text-[10px] text-gray-400">ملاحظة: التحليل بناءً على القياسات المسجلة، مش تحليل بصري بالذكاء الاصطناعي.</span>`;
+  box.innerHTML = '🤖 <strong>تحليل الكوتش بين '+first.date+' و '+last.date+':</strong><br>'
+    + 'الوزن: '+(parseFloat(wDelta)>0?'+':'')+wDelta+' كجم | الدهون: '+(parseFloat(bfDelta)>0?'+':'')+bfDelta+'% | الخصر: '+(parseFloat(waistDelta)>0?'+':'')+waistDelta+' سم<br>'
+    + '<span class="text-cyan">'+verdict+'</span><br>'
+    + '<span class="text-[10px] text-gray-400">التحليل بناءً على القياسات المسجلة.</span>';
   playSound('pr');
   addXP(10, '📸 تحليل صور التقدم +10 XP');
 }
 
-// ===== COACH (enhanced) =====
 function getCoachQuotes() {
   const proteinNow = getDailyProteinTotal();
-  const prCount = Object.values(state.exerciseHistory||{}).filter(h=>h?.length).length;
+  const prCount = Object.values(state.exerciseHistory||{}).filter(h=>Array.isArray(h)&&h.length).length;
   const hour = new Date().getHours();
   let greet = 'صباح الخير';
   if(hour>=12&&hour<17) greet='نهارك سعيد'; else if(hour>=17&&hour<22) greet='مساء الخير'; else if(hour>=22||hour<6) greet='سهرة مباركة';
   const waterLeft = Math.max(0, 3500-(state.waterMl||0));
   return [
-    { quote:`«${greet}! المعدن لا يكذب؛ RIR 0–1 + نوم 8 ساعات = نتائج.»`, tip:`باقي ${Math.max(0,135-proteinNow)}جم بروتين و${(waterLeft/1000).toFixed(1)} لتر ماء.` },
-    { quote:'«الدهون لا تُحرق بالندم، بل بـ 10 آلاف خطوة وعجز سعرات خفيف.»', tip:`${prCount} تمرين في سجل PRs — حاول تكسر رقمين هذا الأسبوع.` },
-    { quote:'«التمرين 45 دقيقة، والباقي في المطبخ والنوم.»', tip:`بروتينك ${proteinNow}جم — هدفك 135جم.` },
+    { quote:'«'+greet+'! المعدن لا يكذب؛ RIR 0–1 + نوم 8 ساعات = نتائج.»', tip:'باقي '+Math.max(0,135-proteinNow)+'جم بروتين و'+(waterLeft/1000).toFixed(1)+' لتر ماء.' },
+    { quote:'«الدهون لا تُحرق بالندم، بل بـ 10 آلاف خطوة وعجز سعرات خفيف.»', tip:prCount+' تمرين في سجل PRs — حاول تكسر رقمين هذا الأسبوع.' },
+    { quote:'«التمرين 45 دقيقة، والباقي في المطبخ والنوم.»', tip:'بروتينك '+proteinNow+'جم — هدفك 135جم.' }
   ];
 }
 function setCoachAvatarState(m){ const s=document.getElementById('coachAvatarSvg'); if(!s) return; s.classList.remove('avatar-idle','avatar-talking','avatar-celebrate'); s.classList.add(m==='talking'?'avatar-talking':m==='celebrate'?'avatar-celebrate':'avatar-idle'); }
@@ -772,42 +706,40 @@ function renderCoachBriefing(){ const qs=getCoachQuotes(), i=(state.coachBriefin
 function cycleCoachBriefing(){ const qs=getCoachQuotes(); state.coachBriefingIndex=((state.coachBriefingIndex||0)+1)%qs.length; saveState(); renderCoachBriefing(); setCoachAvatarState('talking'); playSound('check'); setTimeout(()=>setCoachAvatarState('idle'),900); }
 function openCoachDrawer(pre){ const d=document.getElementById('coachDrawer'), ml=document.getElementById('coachModeLabel'), ki=document.getElementById('geminiApiKeyInput'); if(ki) ki.value=state.geminiApiKey||''; if(ml) ml.textContent=state.geminiApiKey?'متصل بـ Gemini':'الوضع الذكي'; renderCoachChat(); d.classList.remove('hidden'); d.classList.add('flex'); setCoachAvatarState('talking'); if(pre){ const i=document.getElementById('coachQuestionInput'); if(i) i.value=pre; } }
 function closeCoachDrawer(){ const d=document.getElementById('coachDrawer'); d.classList.add('hidden'); d.classList.remove('flex'); setCoachAvatarState('idle'); }
-function toggleApiKeyBox(){ document.getElementById('geminiKeyBox')?.classList.toggle('hidden'); }
-function saveGeminiKey(){ const i=document.getElementById('geminiApiKeyInput'); state.geminiApiKey=(i?.value||'').trim(); saveState(); const ml=document.getElementById('coachModeLabel'); if(ml) ml.textContent=state.geminiApiKey?'متصل بـ Gemini':'الوضع الذكي'; showToast(state.geminiApiKey?'✓ تم الحفظ':'رجعت للوضع المحلي'); }
+function toggleApiKeyBox(){ const b=document.getElementById('geminiKeyBox'); if(b) b.classList.toggle('hidden'); }
+function saveGeminiKey(){ const i=document.getElementById('geminiApiKeyInput'); state.geminiApiKey=(i?i.value:'').trim(); saveState(); const ml=document.getElementById('coachModeLabel'); if(ml) ml.textContent=state.geminiApiKey?'متصل بـ Gemini':'الوضع الذكي'; showToast(state.geminiApiKey?'✓ تم الحفظ':'رجعت للوضع المحلي'); }
 function generateOfflineCoachReply(q) {
-  q = q.toLowerCase();
+  q = String(q||'').toLowerCase();
   if(q.includes('rir')||(q.includes('وزن')&&q.includes('تقدم'))) return 'RIR: توقف وفي طاقتك تكرار واحد (1) أو صفر (0). لما توصل لأعلى نطاق التكرارات، زِد الوزن 1.25–2.5 كجم.';
-  if(q.includes('recomp')||q.includes('دهون')||q.includes('72')) return `عند وزن ${state.weight} كجم ودهون ${state.bodyFat}%: بروتين 120–150جم، 8–10 آلاف خطوة، وراقب الخصر والـ PRs.`;
+  if(q.includes('recomp')||q.includes('دهون')||q.includes('72')) return 'عند وزن '+state.weight+' كجم ودهون '+state.bodyFat+'%: بروتين 120–150جم، 8–10 آلاف خطوة، وراقب الخصر والـ PRs.';
   if(q.includes('2000')||q.includes('ميزانية')) return 'ميزانية 2000ج: 3كجم فراخ (201ج) + 2كجم كبد (200ج) + 1.5كجم فول (81ج) + 1كجم عدس (72ج) + 30 بيضة (150ج) + 5كجم أرز (140ج) + 2لتر زيت (228ج) + 200ج خضار = ~1272ج. الفائض للبروتين الإضافي.';
   if(q.includes('سواعد')||q.includes('كتف')||q.includes('pec')) return 'PULL: Reverse Pec Deck + Cable Reverse Curl. LEGS: DB Wrist Flexion + Hanging Leg Raises.';
   if(q.includes('نوم')) return 'نوم 7–8 ساعات: آخر كافيين قبل 2 الظهر، غرفة مظلمة وباردة، شاشة مقفولة قبل النوم بساعة.';
-  if(q.includes('ماء')) { const l=Math.max(0,3500-(state.waterMl||0)); return `شربت ${((state.waterMl||0)/1000).toFixed(2)} لتر. باقي ${(l/1000).toFixed(2)} لتر.`; }
-  if(q.includes('بروتين')) return `بروتينك ${getDailyProteinTotal()}جم من 135جم. باقي ${Math.max(0,135-getDailyProteinTotal())}جم.`;
-  if(q.includes('صورة')||q.includes('صور')) return `عندك ${(state.progressPhotos||[]).length} صورة. ارفع صورة كل أسبوعين وقارن.`;
-  if(new Date().getHours()<6) return `سهران ليه؟ النوم أساس البناء. XP: ${state.xp}.`;
-  return `XP: ${state.xp}. اسألني عن تمرين، أكل، ماء، أو صور تقدم.`;
+  if(q.includes('ماء')) { const l=Math.max(0,3500-(state.waterMl||0)); return 'شربت '+((state.waterMl||0)/1000).toFixed(2)+' لتر. باقي '+(l/1000).toFixed(2)+' لتر.'; }
+  if(q.includes('بروتين')) return 'بروتينك '+getDailyProteinTotal()+'جم من 135جم. باقي '+Math.max(0,135-getDailyProteinTotal())+'جم.';
+  if(q.includes('صورة')||q.includes('صور')) return 'عندك '+((state.progressPhotos||[]).length)+' صورة. ارفع صورة كل أسبوعين وقارن.';
+  return 'XP: '+state.xp+'. اسألني عن تمرين، أكل، ماء، أو صور تقدم.';
 }
 async function askCoachQuick(q){ const i=document.getElementById('coachQuestionInput'); if(i) i.value=q; await sendCoachQuestion(q); }
-async function handleCoachSubmit(e){ e.preventDefault(); const i=document.getElementById('coachQuestionInput'), q=(i?.value||'').trim(); if(!q) return; i.value=''; await sendCoachQuestion(q); }
+async function handleCoachSubmit(e){ e.preventDefault(); const i=document.getElementById('coachQuestionInput'), q=(i?i.value:'').trim(); if(!q) return; i.value=''; await sendCoachQuestion(q); }
 async function sendCoachQuestion(q) {
   state.coachChat.push({role:'user',text:q}); renderCoachChat(); setCoachAvatarState('talking');
   let reply = generateOfflineCoachReply(q);
   if(state.geminiApiKey) {
     try {
-      const ctx = `أنت الكوتش التيتانيوم. الوزن ${state.weight}كجم، الدهون ${state.bodyFat}%، XP ${state.xp}. أجب بالعربية بإيجاز.`;
-      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(state.geminiApiKey)}`, {
+      const ctx = 'أنت الكوتش التيتانيوم. الوزن '+state.weight+'كجم، الدهون '+state.bodyFat+'%، XP '+state.xp+'. أجب بالعربية بإيجاز.';
+      const res = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key='+encodeURIComponent(state.geminiApiKey), {
         method:'POST', headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({ contents:[{role:'user',parts:[{text:`${ctx}\n\n${q}`}]}] })
+        body:JSON.stringify({ contents:[{role:'user',parts:[{text:ctx+'\n\n'+q}]}] })
       });
-      if(res.ok){ const d=await res.json(); const t=d?.candidates?.[0]?.content?.parts?.[0]?.text; if(t) reply=t.trim(); }
+      if(res.ok){ const d=await res.json(); const t=d&&d.candidates&&d.candidates[0]&&d.candidates[0].content&&d.candidates[0].content.parts&&d.candidates[0].content.parts[0]?d.candidates[0].content.parts[0].text:''; if(t) reply=t.trim(); }
     } catch(e){ reply += '\n(تعذر الاتصال بـ Gemini).'; }
   }
   state.coachChat.push({role:'coach',text:reply}); state.coachChat=state.coachChat.slice(-30);
   saveState(); renderCoachChat(); playSound('check'); setTimeout(()=>setCoachAvatarState('idle'),900);
 }
-function renderCoachChat(){ const l=document.getElementById('coachMessagesList'); if(!l) return; l.innerHTML=state.coachChat.map(m=>{ const u=m.role==='user'; return `<div class="flex ${u?'justify-start':'justify-end'}"><div class="max-w-[85%] rounded-2xl px-3.5 py-2.5 whitespace-pre-line ${u?'bg-cyan/15 border border-cyan/30 text-white':'bg-obsidian border border-gold/30 text-gray-100'}">${m.text}</div></div>`; }).join(''); l.scrollTop=l.scrollHeight; }
+function renderCoachChat(){ const l=document.getElementById('coachMessagesList'); if(!l) return; l.innerHTML=state.coachChat.map(m=>{ const u=m.role==='user'; return '<div class="flex '+(u?'justify-start':'justify-end')+'"><div class="max-w-[85%] rounded-2xl px-3.5 py-2.5 whitespace-pre-line '+(u?'bg-cyan/15 border border-cyan/30 text-white':'bg-obsidian border border-gold/30 text-gray-100')+'">'+m.text+'</div></div>'; }).join(''); l.scrollTop=l.scrollHeight; }
 
-// ===== SHARE CARD =====
 function generateShareCard() {
   try {
     const c=document.createElement('canvas'); c.width=1080; c.height=1080; const ctx=c.getContext('2d'); if(!ctx){ showToast('⚠️ مش مدعوم'); return; }
@@ -819,175 +751,211 @@ function generateShareCard() {
     ctx.strokeStyle='#f59e0b'; ctx.lineWidth=3; ctx.beginPath(); ctx.moveTo(340,240); ctx.lineTo(740,240); ctx.stroke();
     const r=getCurrentRank(state.xp); ctx.fillStyle='#fbbf24'; ctx.font='bold 56px Arial'; ctx.fillText(r.name,540,320);
     ctx.fillStyle='#141418'; ctx.fillRect(340,360,400,160); ctx.strokeStyle='#fbbf24'; ctx.lineWidth=3; ctx.strokeRect(340,360,400,160);
-    ctx.fillStyle='#fff'; ctx.font='bold 110px Arial'; ctx.fillText(`LVL ${r.level}`,540,470);
-    const stats=[{l:'XP',v:state.xp.toLocaleString(),c:'#06b6d4'},{l:'الوزن',v:`${state.weight} كجم`,c:'#f59e0b'},{l:'الدهون',v:`${state.bodyFat}%`,c:'#06b6d4'},{l:'المتتالية',v:`${state.streak} 🔥`,c:'#f59e0b'}];
+    ctx.fillStyle='#fff'; ctx.font='bold 110px Arial'; ctx.fillText('LVL '+r.level,540,470);
+    const stats=[{l:'XP',v:state.xp.toLocaleString(),c:'#06b6d4'},{l:'الوزن',v:state.weight+' كجم',c:'#f59e0b'},{l:'الدهون',v:state.bodyFat+'%',c:'#06b6d4'},{l:'المتتالية',v:state.streak+' 🔥',c:'#f59e0b'}];
     stats.forEach((s,i)=>{ const x=140+(i%2)*400, y=580+Math.floor(i/2)*140; ctx.fillStyle='#141418'; ctx.fillRect(x,y,380,110); ctx.strokeStyle='#374151'; ctx.lineWidth=2; ctx.strokeRect(x,y,380,110); ctx.fillStyle='#94a3b8'; ctx.font='24px Arial'; ctx.fillText(s.l,x+190,y+40); ctx.fillStyle=s.c; ctx.font='bold 44px Arial'; ctx.fillText(s.v,x+190,y+90); });
     ctx.fillStyle='#94a3b8'; ctx.font='28px Arial'; ctx.fillText(new Date().toLocaleDateString('ar-EG',{year:'numeric',month:'long',day:'numeric'}),540,1010);
-    c.toBlob(b=>{ if(!b){ showToast('⚠️ فشل'); return; } const u=URL.createObjectURL(b), a=document.createElement('a'); a.href=u; a.download=`titanium-progress-${Date.now()}.png`; a.click(); URL.revokeObjectURL(u); playSound('pr'); showToast('✓ تم تحميل البطاقة'); },'image/png');
+    c.toBlob(b=>{ if(!b){ showToast('⚠️ فشل'); return; } const u=URL.createObjectURL(b), a=document.createElement('a'); a.href=u; a.download='titanium-progress-'+Date.now()+'.png'; a.click(); URL.revokeObjectURL(u); playSound('pr'); showToast('✓ تم تحميل البطاقة'); },'image/png');
   } catch(e){ showToast('⚠️ فشل إنشاء البطاقة'); }
 }
 
-// ===== BACKUP =====
 function exportBackupJson() {
   try {
     const b=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}), u=URL.createObjectURL(b), a=document.createElement('a');
-    a.href=u; a.download=`titanium-5x-backup-${new Date().toISOString().slice(0,10)}.json`; a.click(); URL.revokeObjectURL(u);
+    a.href=u; a.download='titanium-5x-backup-'+new Date().toISOString().slice(0,10)+'.json'; a.click(); URL.revokeObjectURL(u);
     playSound('check'); showToast('✓ تم التصدير');
   } catch(e){ showToast('⚠️ فشل التصدير'); }
 }
 function importBackupJson(e) {
-  const f=e.target?.files?.[0]; if(!f) return;
+  const f=e && e.target && e.target.files ? e.target.files[0] : null; if(!f) return;
   const r=new FileReader();
-  r.onload=()=>{ try{ const p=JSON.parse(String(r.result||'{}')); state={...structuredClone(defaultState),...p}; saveState(); renderAll(); playSound('levelup'); showToast('✓ تم الاستيراد'); }catch(err){ showToast('⚠️ ملف غير صالح'); } };
+  r.onload=()=>{ try{ const p=JSON.parse(String(r.result||'{}')); state=Object.assign({}, structuredClone(defaultState), p); saveState(); renderAll(); playSound('levelup'); showToast('✓ تم الاستيراد'); }catch(err){ showToast('⚠️ ملف غير صالح'); } };
   r.readAsText(f); e.target.value='';
 }
 function renderDiagnostics() {
   const b=document.getElementById('diagnosticsStatusBadge'), d=document.getElementById('diagnosticsDetails'); if(!b||!d) return;
   let bytes=0; try{ bytes=new Blob([localStorage.getItem(STORAGE_KEY)||'']).size; }catch(e){}
-  const pr=Object.values(state.exerciseHistory||{}).filter(h=>h?.length).length;
+  const pr=Object.values(state.exerciseHistory||{}).filter(h=>Array.isArray(h)&&h.length).length;
   b.textContent='سليم 100%';
-  d.textContent=`التخزين: ${(bytes/1024).toFixed(1)} KB • قياسات: ${state.measurementsLog.length} • PRs: ${pr} • صور: ${(state.progressPhotos||[]).length}`;
+  d.textContent='التخزين: '+(bytes/1024).toFixed(1)+' KB • قياسات: '+state.measurementsLog.length+' • PRs: '+pr+' • صور: '+(state.progressPhotos||[]).length;
 }
 
-// ===== NAV =====
 function switchTab(id) {
   document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
-  document.getElementById(`tab-${id}`)?.classList.add('active');
-  document.querySelectorAll('.nav-btn').forEach(b=>{ if(b.dataset.tab===id){ b.classList.add('text-gold'); b.classList.remove('text-gray-500'); } else { b.classList.remove('text-gold'); b.classList.add('text-gray-500'); } });
+  const target = document.getElementById('tab-'+id); if(target) target.classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach(b=>{
+    if(b.dataset.tab===id){ b.classList.add('text-gold'); b.classList.remove('text-gray-500'); }
+    else { b.classList.remove('text-gold'); b.classList.add('text-gray-500'); }
+  });
   playSound('whoosh');
   window.scrollTo({top:0,behavior:'smooth'});
 }
 
-// ===== XP =====
 function getCurrentRank(xp){ for(let i=RANKS.length-1;i>=0;i--) if(xp>=RANKS[i].minXP) return RANKS[i]; return RANKS[0]; }
-function addXP(a,l){ const o=getCurrentRank(state.xp); state.xp=Math.max(0,state.xp+a); const n=getCurrentRank(state.xp); if(a>0){ if(n.level>o.level){ playSound('levelup'); showToast(`🎉 LEVEL UP! المستوى ${n.level}: ${n.name}`); } else { playSound('check'); showToast(l||`+${a} XP`); } } saveState(); renderPlayerStatus(); renderRankLadder(); }
+function addXP(a,l){ const o=getCurrentRank(state.xp); state.xp=Math.max(0,state.xp+a); const n=getCurrentRank(state.xp); if(a>0){ if(n.level>o.level){ playSound('levelup'); showToast('🎉 LEVEL UP! المستوى '+n.level+': '+n.name); } else { playSound('check'); showToast(l||('+'+a+' XP')); } } saveState(); renderPlayerStatus(); renderRankLadder(); }
 
-// ===== RENDER =====
 function getDailyProteinTotal(){ let t=state.extraProtein||0; MEALS.forEach(m=>{ if(state.mealsDone[m.id]) t+=m.protein; }); return Math.max(0,t); }
 function renderPlayerStatus() {
   const r=getCurrentRank(state.xp);
-  document.getElementById('playerLevel').textContent=r.level;
-  document.getElementById('playerRankBadge').textContent=r.name;
-  document.getElementById('playerWeightDisplay').textContent=state.weight;
-  document.getElementById('playerBfDisplay').textContent=`${state.bodyFat}%`;
-  document.getElementById('headerStreak').textContent=state.streak;
-  document.getElementById('statStreak').textContent=state.streak;
-  document.getElementById('statTotalXP').textContent=state.xp.toLocaleString();
-  document.getElementById('homeProtein').textContent=getDailyProteinTotal();
+  const set=(id,v)=>{ const el=document.getElementById(id); if(el) el.textContent=v; };
+  set('playerLevel', r.level);
+  set('playerRankBadge', r.name);
+  set('playerWeightDisplay', state.weight);
+  set('playerBfDisplay', state.bodyFat+'%');
+  set('headerStreak', state.streak);
+  set('statStreak', state.streak);
+  set('statTotalXP', state.xp.toLocaleString());
+  set('homeProtein', getDailyProteinTotal());
   const inL=state.xp-r.minXP, span=r.level===6?1:(r.maxXP-r.minXP), pct=r.level===6?100:Math.min(100,Math.round(inL/span*100));
-  document.getElementById('currentXP').textContent=state.xp.toLocaleString();
-  document.getElementById('nextLevelXP').textContent=r.level===6?'MAX':r.maxXP.toLocaleString();
-  document.getElementById('xpProgressBar').style.width=`${pct}%`;
-  document.getElementById('xpToNextText').textContent=r.level===6?'🏆 وصلت لأعلى رتبة!':`متبقي ${(r.maxXP-state.xp).toLocaleString()} XP لـ ${RANKS[r.level].name}`;
+  set('currentXP', state.xp.toLocaleString());
+  set('nextLevelXP', r.level===6?'MAX':r.maxXP.toLocaleString());
+  const bar=document.getElementById('xpProgressBar'); if(bar) bar.style.width=pct+'%';
+  set('xpToNextText', r.level===6?'🏆 وصلت لأعلى رتبة!':'متبقي '+(r.maxXP-state.xp).toLocaleString()+' XP لـ '+RANKS[r.level].name);
   const bb=document.getElementById('bossBtn');
   if(bb){ if(state.bossDefeated){ bb.textContent='✓ تم الانتصار'; bb.className='mt-2 px-3 py-1.5 rounded-xl text-xs font-extrabold bg-emerald-950 text-emerald-400 border border-emerald-700'; } else { bb.textContent='هزيمة الزعيم'; bb.className='mt-2 px-3 py-1.5 rounded-xl text-xs font-extrabold bg-red-900/50 text-red-200 border border-red-700/60'; } }
 }
 function renderDailyQuests() {
-  const c=document.getElementById('dailyQuestsList'); let done=0;
-  c.innerHTML=DAILY_QUESTS.map(q=>{ const d=!!state.questsDone[q.id]; if(d) done++; return `<div onclick="toggleQuest('${q.id}',${q.xp})" class="cursor-pointer bg-card hover:bg-cardhover rounded-2xl p-3.5 border ${d?'border-emerald-600/60 bg-emerald-950/20':'border-gray-800'} flex items-center justify-between gap-3 active:scale-[0.98]"><div class="flex items-center gap-3"><div class="w-10 h-10 rounded-xl ${d?'bg-emerald-500/20 text-emerald-400':'bg-obsidian '+q.color} flex items-center justify-center border border-gray-800/80 shrink-0"><i class="fa-solid ${d?'fa-check':q.icon}"></i></div><div><h4 class="text-sm font-bold ${d?'text-gray-400 line-through':'text-white'}">${q.title}</h4><p class="text-[11px] text-gray-400">${q.desc}</p></div></div><span class="shrink-0 text-[11px] font-black px-2 py-1 rounded-lg ${d?'bg-emerald-900/40 text-emerald-400':'bg-gold/15 text-gold border border-gold/25'}">+${q.xp} XP</span></div>`; }).join('');
-  document.getElementById('questsDoneCount').textContent=done;
+  const c=document.getElementById('dailyQuestsList'); if(!c) return;
+  let done=0;
+  c.innerHTML=DAILY_QUESTS.map(q=>{
+    const d=!!state.questsDone[q.id]; if(d) done++;
+    return '<div onclick="toggleQuest(\''+q.id+'\','+q.xp+')" class="cursor-pointer bg-card hover:bg-cardhover rounded-2xl p-3.5 border '+(d?'border-emerald-600/60 bg-emerald-950/20':'border-gray-800')+' flex items-center justify-between gap-3 active:scale-[0.98]">'
+      + '<div class="flex items-center gap-3"><div class="w-10 h-10 rounded-xl '+(d?'bg-emerald-500/20 text-emerald-400':'bg-obsidian '+q.color)+' flex items-center justify-center border border-gray-800/80 shrink-0"><i class="fa-solid '+(d?'fa-check':q.icon)+'"></i></div>'
+      + '<div><h4 class="text-sm font-bold '+(d?'text-gray-400 line-through':'text-white')+'">'+q.title+'</h4><p class="text-[11px] text-gray-400">'+q.desc+'</p></div></div>'
+      + '<span class="shrink-0 text-[11px] font-black px-2 py-1 rounded-lg '+(d?'bg-emerald-900/40 text-emerald-400':'bg-gold/15 text-gold border border-gold/25')+'">+'+q.xp+' XP</span></div>';
+  }).join('');
+  const qd=document.getElementById('questsDoneCount'); if(qd) qd.textContent=done;
 }
-function toggleQuest(id,xp){ if(state.questsDone[id]){ state.questsDone[id]=false; playSound('uncheck'); addXP(-xp); } else { state.questsDone[id]=true; addXP(xp,`+${xp} XP 🔥`); } renderDailyQuests(); }
+function toggleQuest(id,xp){ if(state.questsDone[id]){ state.questsDone[id]=false; playSound('uncheck'); addXP(-xp); } else { state.questsDone[id]=true; addXP(xp,'+'+xp+' XP 🔥'); } renderDailyQuests(); }
 function toggleBossFight(){ if(state.bossDefeated){ state.bossDefeated=false; addXP(-200); } else { state.bossDefeated=true; addXP(200,'💀 هزيمة الزعيم! +200 XP'); } }
 
 function renderWorkouts() {
-  const tabs=document.getElementById('workoutDayTabs');
-  tabs.innerHTML=WORKOUT_DAYS.map(d=>{ const a=d.id===state.activeDayId; return `<button onclick="selectWorkoutDay('${d.id}')" class="shrink-0 px-4 py-2 rounded-xl text-xs font-extrabold border ${a?'bg-gold text-black border-gold shadow-lg':'bg-card text-gray-400 border-gray-800'}"><span class="block text-[10px] opacity-80">${d.label}</span>${d.name}</button>`; }).join('');
+  const tabs=document.getElementById('workoutDayTabs'); if(!tabs) return;
+  tabs.innerHTML=WORKOUT_DAYS.map(d=>{
+    const a=d.id===state.activeDayId;
+    return '<button onclick="selectWorkoutDay(\''+d.id+'\')" class="shrink-0 px-4 py-2 rounded-xl text-xs font-extrabold border '+(a?'bg-gold text-black border-gold shadow-lg':'bg-card text-gray-400 border-gray-800')+'"><span class="block text-[10px] opacity-80">'+d.label+'</span>'+d.name+'</button>';
+  }).join('');
   const day=WORKOUT_DAYS.find(d=>d.id===state.activeDayId)||WORKOUT_DAYS[0];
-  document.getElementById('workoutTitle').textContent=day.title;
-  document.getElementById('workoutSubtitle').textContent=day.subtitle;
-  const q=(document.getElementById('exerciseSearchInput')?.value||'').trim().toLowerCase();
+  const wt=document.getElementById('workoutTitle'), ws=document.getElementById('workoutSubtitle');
+  if(wt) wt.textContent=day.title; if(ws) ws.textContent=day.subtitle;
+  const q=(document.getElementById('exerciseSearchInput')?document.getElementById('exerciseSearchInput').value:'').trim().toLowerCase();
   const pb=document.getElementById('prFilterBtn');
   if(pb) pb.className=state.prFilterOnly?'px-3 py-2 rounded-xl bg-gold text-black border border-gold text-xs font-black shrink-0':'px-3 py-2 rounded-xl bg-card border border-gray-800 text-xs font-bold text-gray-300 hover:border-gold/50 shrink-0';
-  const filtered=day.exercises.filter(ex=>{ const ms=!q||ex.name.toLowerCase().includes(q)||ex.ar.toLowerCase().includes(q); const h=state.exerciseHistory[ex.id]||[]; return ms && (!state.prFilterOnly||h.length>0); });
+  const filtered=day.exercises.filter(ex=>{
+    const ms=!q||ex.name.toLowerCase().includes(q)||ex.ar.toLowerCase().includes(q);
+    const h=state.exerciseHistory[ex.id]||[];
+    return ms && (!state.prFilterOnly||h.length>0);
+  });
   let done=0;
-  document.getElementById('exercisesContainer').innerHTML=filtered.map(ex=>{
+  const container=document.getElementById('exercisesContainer'); if(!container) return;
+  container.innerHTML=filtered.map(ex=>{
     const d=!!state.exercisesDone[ex.id]; if(d) done++;
-    const sw=state.exerciseWeights[ex.id]||'', sr=state.exerciseRir[ex.id]??ex.rir;
-    const h=state.exerciseHistory[ex.id]||[], best=h.length?Math.max(...h.map(x=>x.weight)):null;
-    return `<div class="bg-card rounded-2xl p-3.5 border ${d?'border-emerald-600/50 bg-emerald-950/15':'border-gray-800'} space-y-2.5">
-      <div class="flex items-start justify-between gap-2">
-        <div class="flex items-start gap-2.5">
-          <button onclick="toggleExercise('${ex.id}')" class="mt-0.5 w-6 h-6 rounded-lg border flex items-center justify-center shrink-0 ${d?'bg-emerald-500 border-emerald-500 text-black':'bg-obsidian border-gray-600 text-transparent'}"><i class="fa-solid fa-check text-xs"></i></button>
-          <div><div class="flex items-center gap-1.5 flex-wrap"><h4 class="text-sm font-black ${d?'text-gray-400 line-through':'text-white'}">${ex.name}</h4>${best!==null?`<span class="text-[10px] font-black bg-gold/15 text-gold border border-gold/30 px-1.5 py-0.5 rounded-md"><i class="fa-solid fa-crown ml-0.5"></i>${best} كجم</span>`:''}</div><p class="text-[11px] text-cyan font-semibold">${ex.ar}</p></div>
-        </div>
-        <a href="https://www.youtube.com/results?search_query=${ex.yt}" target="_blank" class="shrink-0 px-2 py-1 rounded-lg bg-red-950/70 border border-red-800/60 text-red-400 text-[10px] font-bold"><i class="fa-brands fa-youtube"></i> شرح</a>
-      </div>
-      <div class="flex items-center justify-between gap-2 pt-2 border-t border-gray-800/80 text-[11px] flex-wrap">
-        <div class="flex flex-wrap gap-1.5"><span class="bg-obsidian px-2 py-0.5 rounded-md text-gray-300 border border-gray-800">${ex.sets}</span><span class="bg-obsidian px-2 py-0.5 rounded-md text-gray-300 border border-gray-800">${ex.reps}</span><span class="bg-gold/10 px-2 py-0.5 rounded-md text-gold font-bold border border-gold/20">RIR ${ex.rir}</span><span class="bg-cyan/10 px-2 py-0.5 rounded-md text-cyan font-bold border border-cyan/20">${ex.rest}</span></div>
-        <div class="flex items-center gap-1"><input type="number" step="0.5" placeholder="كجم" value="${sw}" onchange="saveExerciseWeight('${ex.id}',this.value)" class="w-16 bg-obsidian border border-gray-700 focus:border-gold rounded-lg px-2 py-1 text-xs font-bold text-center text-white outline-none"><select onchange="saveExerciseRir('${ex.id}',this.value)" class="bg-obsidian border border-gray-700 rounded-lg px-1.5 py-1 text-[10px] font-bold text-cyan outline-none"><option value="0" ${String(sr)==='0'?'selected':''}>RIR 0</option><option value="1" ${String(sr)==='1'?'selected':''}>RIR 1</option><option value="2" ${String(sr)==='2'?'selected':''}>RIR 2</option></select></div>
-      </div>
-    </div>`;
+    const sw=state.exerciseWeights[ex.id]||'', sr=state.exerciseRir[ex.id]!==undefined?state.exerciseRir[ex.id]:ex.rir;
+    const h=state.exerciseHistory[ex.id]||[], best=h.length?Math.max.apply(null,h.map(x=>x.weight)):null;
+    return '<div class="bg-card rounded-2xl p-3.5 border '+(d?'border-emerald-600/50 bg-emerald-950/15':'border-gray-800')+' space-y-2.5">'
+      + '<div class="flex items-start justify-between gap-2"><div class="flex items-start gap-2.5">'
+      + '<button onclick="toggleExercise(\''+ex.id+'\')" class="mt-0.5 w-6 h-6 rounded-lg border flex items-center justify-center shrink-0 '+(d?'bg-emerald-500 border-emerald-500 text-black':'bg-obsidian border-gray-600 text-transparent')+'"><i class="fa-solid fa-check text-xs"></i></button>'
+      + '<div><div class="flex items-center gap-1.5 flex-wrap"><h4 class="text-sm font-black '+(d?'text-gray-400 line-through':'text-white')+'">'+ex.name+'</h4>'
+      + (best!==null?'<span class="text-[10px] font-black bg-gold/15 text-gold border border-gold/30 px-1.5 py-0.5 rounded-md"><i class="fa-solid fa-crown ml-0.5"></i>'+best+' كجم</span>':'')
+      + '</div><p class="text-[11px] text-cyan font-semibold">'+ex.ar+'</p></div></div>'
+      + '<a href="https://www.youtube.com/results?search_query='+ex.yt+'" target="_blank" class="shrink-0 px-2 py-1 rounded-lg bg-red-950/70 border border-red-800/60 text-red-400 text-[10px] font-bold"><i class="fa-brands fa-youtube"></i> شرح</a></div>'
+      + '<div class="flex items-center justify-between gap-2 pt-2 border-t border-gray-800/80 text-[11px] flex-wrap">'
+      + '<div class="flex flex-wrap gap-1.5"><span class="bg-obsidian px-2 py-0.5 rounded-md text-gray-300 border border-gray-800">'+ex.sets+'</span><span class="bg-obsidian px-2 py-0.5 rounded-md text-gray-300 border border-gray-800">'+ex.reps+'</span><span class="bg-gold/10 px-2 py-0.5 rounded-md text-gold font-bold border border-gold/20">RIR '+ex.rir+'</span><span class="bg-cyan/10 px-2 py-0.5 rounded-md text-cyan font-bold border border-cyan/20">'+ex.rest+'</span></div>'
+      + '<div class="flex items-center gap-1"><input type="number" step="0.5" placeholder="كجم" value="'+sw+'" onchange="saveExerciseWeight(\''+ex.id+'\',this.value)" class="w-16 bg-obsidian border border-gray-700 focus:border-gold rounded-lg px-2 py-1 text-xs font-bold text-center text-white outline-none">'
+      + '<select onchange="saveExerciseRir(\''+ex.id+'\',this.value)" class="bg-obsidian border border-gray-700 rounded-lg px-1.5 py-1 text-[10px] font-bold text-cyan outline-none">'
+      + '<option value="0" '+(String(sr)==='0'?'selected':'')+'>RIR 0</option>'
+      + '<option value="1" '+(String(sr)==='1'?'selected':'')+'>RIR 1</option>'
+      + '<option value="2" '+(String(sr)==='2'?'selected':'')+'>RIR 2</option></select></div></div></div>';
   }).join('');
-  document.getElementById('workoutProgressBadge').textContent=`${done}/${day.exercises.length}`;
+  const badge=document.getElementById('workoutProgressBadge'); if(badge) badge.textContent=done+'/'+day.exercises.length;
 }
 function togglePrFilter(){ state.prFilterOnly=!state.prFilterOnly; saveState(); renderWorkouts(); }
 function selectWorkoutDay(id){ state.activeDayId=id; saveState(); renderWorkouts(); playSound('pop'); }
 function toggleExercise(id){ state.exercisesDone[id]=!state.exercisesDone[id]; if(state.exercisesDone[id]) playSound('check'); else playSound('uncheck'); saveState(); renderWorkouts(); }
 function saveExerciseWeight(id,val){
   const num=parseFloat(val); if(isNaN(num)||num<=0) return;
-  const h=state.exerciseHistory[id]||[], pm=h.length?Math.max(...h.map(x=>x.weight)):0;
-  state.exerciseWeights[id]=num; h.unshift({date:new Date().toLocaleDateString('ar-EG',{day:'numeric',month:'short'}),weight:num,rir:state.exerciseRir[id]??'1'}); state.exerciseHistory[id]=h.slice(0,12); saveState();
-  if(num>pm&&pm>0){ playSound('pr'); addXP(35,`👑 NEW PR! ${num} كجم +35 XP`); } else { playSound('check'); showToast(`✓ ${num} كجم`); }
+  const h=state.exerciseHistory[id]||[], pm=h.length?Math.max.apply(null,h.map(x=>x.weight)):0;
+  state.exerciseWeights[id]=num;
+  h.unshift({date:new Date().toLocaleDateString('ar-EG',{day:'numeric',month:'short'}),weight:num,rir:state.exerciseRir[id]!==undefined?state.exerciseRir[id]:'1'});
+  state.exerciseHistory[id]=h.slice(0,12); saveState();
+  if(num>pm&&pm>0){ playSound('pr'); addXP(35,'👑 NEW PR! '+num+' كجم +35 XP'); } else { playSound('check'); showToast('✓ '+num+' كجم'); }
   renderWorkouts(); renderExercisePrLog();
 }
-function saveExerciseRir(id,v){ state.exerciseRir[id]=v; saveState(); playSound('pop'); showToast(`RIR ${v}`); }
+function saveExerciseRir(id,v){ state.exerciseRir[id]=v; saveState(); playSound('pop'); showToast('RIR '+v); }
 
-// Rest Timer
 function startRestTimer(s){ stopRestTimer(); restTimerTotal=s; restTimerRemaining=s; updateTimerUI(); restTimerInterval=setInterval(()=>{ restTimerRemaining--; updateTimerUI(); if(restTimerRemaining<=0){ stopRestTimer(); playSound('timer'); showToast('⏰ انتهت الراحة!'); } },1000); }
-function stopRestTimer(){ if(restTimerInterval){ clearInterval(restTimerInterval); restTimerInterval=null; } restTimerRemaining=0; document.getElementById('timerDisplay').textContent='00:00'; document.getElementById('timerProgressBar').style.width='0%'; }
-function updateTimerUI(){ const m=Math.floor(restTimerRemaining/60).toString().padStart(2,'0'), s=(restTimerRemaining%60).toString().padStart(2,'0'); document.getElementById('timerDisplay').textContent=`${m}:${s}`; document.getElementById('timerProgressBar').style.width=`${restTimerTotal>0?((restTimerTotal-restTimerRemaining)/restTimerTotal*100):0}%`; }
+function stopRestTimer(){ if(restTimerInterval){ clearInterval(restTimerInterval); restTimerInterval=null; } restTimerRemaining=0; const td=document.getElementById('timerDisplay'), tp=document.getElementById('timerProgressBar'); if(td) td.textContent='00:00'; if(tp) tp.style.width='0%'; }
+function updateTimerUI(){ const m=Math.floor(restTimerRemaining/60).toString().padStart(2,'0'), s=(restTimerRemaining%60).toString().padStart(2,'0'); const td=document.getElementById('timerDisplay'), tp=document.getElementById('timerProgressBar'); if(td) td.textContent=m+':'+s; if(tp) tp.style.width=(restTimerTotal>0?((restTimerTotal-restTimerRemaining)/restTimerTotal*100):0)+'%'; }
 
-// Diet
 function renderDiet() {
   const tp=getDailyProteinTotal();
-  document.getElementById('dietProteinVal').textContent=tp;
-  document.getElementById('homeProtein').textContent=tp;
-  document.getElementById('proteinProgressBar').style.width=`${Math.min(100,Math.round(tp/135*100))}%`;
-  document.getElementById('mealsContainer').innerHTML=MEALS.map(m=>{ const d=!!state.mealsDone[m.id]; return `<div onclick="toggleMeal('${m.id}')" class="cursor-pointer bg-card hover:bg-cardhover rounded-2xl p-3.5 border ${d?'border-cyan/60 bg-cyan/5':'border-gray-800'} flex items-center justify-between gap-3 active:scale-[0.98]"><div class="flex items-center gap-3"><div class="w-10 h-10 rounded-xl ${d?'bg-cyan text-black':'bg-obsidian text-cyan border border-gray-800'} flex items-center justify-center shrink-0"><i class="fa-solid ${d?'fa-check':m.icon}"></i></div><div><h4 class="text-sm font-bold ${d?'text-gray-400 line-through':'text-white'}">${m.name}</h4><p class="text-[11px] text-gray-400">${m.desc}</p></div></div><span class="shrink-0 text-xs font-black text-cyan bg-cyan/10 px-2 py-1 rounded-lg border border-cyan/25">${m.protein}ج</span></div>`; }).join('');
+  const dp=document.getElementById('dietProteinVal'), hp=document.getElementById('homeProtein'), pp=document.getElementById('proteinProgressBar');
+  if(dp) dp.textContent=tp; if(hp) hp.textContent=tp; if(pp) pp.style.width=Math.min(100,Math.round(tp/135*100))+'%';
+  const mc=document.getElementById('mealsContainer'); if(!mc) return;
+  mc.innerHTML=MEALS.map(m=>{
+    const d=!!state.mealsDone[m.id];
+    return '<div onclick="toggleMeal(\''+m.id+'\')" class="cursor-pointer bg-card hover:bg-cardhover rounded-2xl p-3.5 border '+(d?'border-cyan/60 bg-cyan/5':'border-gray-800')+' flex items-center justify-between gap-3 active:scale-[0.98]">'
+      + '<div class="flex items-center gap-3"><div class="w-10 h-10 rounded-xl '+(d?'bg-cyan text-black':'bg-obsidian text-cyan border border-gray-800')+' flex items-center justify-center shrink-0"><i class="fa-solid '+(d?'fa-check':m.icon)+'"></i></div>'
+      + '<div><h4 class="text-sm font-bold '+(d?'text-gray-400 line-through':'text-white')+'">'+m.name+'</h4><p class="text-[11px] text-gray-400">'+m.desc+'</p></div></div>'
+      + '<span class="shrink-0 text-xs font-black text-cyan bg-cyan/10 px-2 py-1 rounded-lg border border-cyan/25">'+m.protein+'ج</span></div>';
+  }).join('');
 }
 function toggleMeal(id){ state.mealsDone[id]=!state.mealsDone[id]; if(state.mealsDone[id]) playSound('check'); saveState(); renderDiet(); }
 function addExtraProtein(g){ state.extraProtein=Math.max(0,(state.extraProtein||0)+g); saveState(); renderDiet(); playSound('pop'); }
 
-// Ranks
 function renderRankLadder() {
   const cr=getCurrentRank(state.xp);
-  document.getElementById('rankLadderContainer').innerHTML=RANKS.map(r=>{ const u=state.xp>=r.minXP, c=r.level===cr.level; return `<div class="rounded-xl p-3 border flex items-center justify-between ${c?'bg-gold/10 border-gold':(u?'bg-obsidian border-gray-700':'bg-obsidian/40 border-gray-800/60 opacity-60')}"><div class="flex items-center gap-3"><div class="w-8 h-8 rounded-lg ${u?'bg-gold text-black':'bg-gray-800 text-gray-500'} flex items-center justify-center font-black text-xs">${r.level}</div><div><h4 class="text-xs font-black ${c?'text-gold':'text-white'}">${r.name}${c?' <span class="text-[9px] bg-gold text-black px-1.5 py-0.5 rounded-full">حالي</span>':''}</h4><p class="text-[10px] text-gray-400">${r.reward}</p></div></div><span class="text-[10px] font-bold text-cyan">${r.minXP.toLocaleString()} XP</span></div>`; }).join('');
+  const c=document.getElementById('rankLadderContainer'); if(!c) return;
+  c.innerHTML=RANKS.map(r=>{
+    const u=state.xp>=r.minXP, cur=r.level===cr.level;
+    return '<div class="rounded-xl p-3 border flex items-center justify-between '+(cur?'bg-gold/10 border-gold':(u?'bg-obsidian border-gray-700':'bg-obsidian/40 border-gray-800/60 opacity-60'))+'">'
+      + '<div class="flex items-center gap-3"><div class="w-8 h-8 rounded-lg '+(u?'bg-gold text-black':'bg-gray-800 text-gray-500')+' flex items-center justify-center font-black text-xs">'+r.level+'</div>'
+      + '<div><h4 class="text-xs font-black '+(cur?'text-gold':'text-white')+'">'+r.name+(cur?' <span class="text-[9px] bg-gold text-black px-1.5 py-0.5 rounded-full">حالي</span>':'')+'</h4><p class="text-[10px] text-gray-400">'+r.reward+'</p></div></div>'
+      + '<span class="text-[10px] font-bold text-cyan">'+r.minXP.toLocaleString()+' XP</span></div>';
+  }).join('');
 }
 
 function saveMeasurement() {
-  const w=parseFloat(document.getElementById('inputWeight').value), bf=parseFloat(document.getElementById('inputBf').value);
-  const waist=parseFloat(document.getElementById('inputWaist').value)||state.waist||84, arm=parseFloat(document.getElementById('inputArm').value)||state.arm||35;
+  const gv=id=>{ const el=document.getElementById(id); return el?parseFloat(el.value):NaN; };
+  const w=gv('inputWeight'), bf=gv('inputBf');
+  const waist=gv('inputWaist')||state.waist||84, arm=gv('inputArm')||state.arm||35;
   if(isNaN(w)||isNaN(bf)){ showToast('⚠️ أدخل الوزن والدهون'); playSound('error'); return; }
   state.weight=w; state.bodyFat=bf; state.waist=waist; state.arm=arm;
-  state.measurementsLog.unshift({date:new Date().toLocaleDateString('ar-EG',{day:'numeric',month:'short'}),weight:w,bf,waist,arm});
+  state.measurementsLog.unshift({date:new Date().toLocaleDateString('ar-EG',{day:'numeric',month:'short'}),weight:w,bf:bf,waist:waist,arm:arm});
   addXP(15,'📏 قياس جديد +15 XP');
-  ['inputWeight','inputBf','inputWaist','inputArm'].forEach(id=>document.getElementById(id).value='');
+  ['inputWeight','inputBf','inputWaist','inputArm'].forEach(id=>{ const el=document.getElementById(id); if(el) el.value=''; });
   renderMeasurementsLog(); renderWeightChart();
 }
 
 function renderWeightChart() {
   const svg=document.getElementById('weightTrendSvg'), badge=document.getElementById('weightDeltaBadge'); if(!svg) return;
-  const e=[...state.measurementsLog].reverse().slice(-8);
+  const e=state.measurementsLog.slice().reverse().slice(-8);
   if(e.length<2){ svg.innerHTML='<text x="160" y="50" text-anchor="middle" fill="#64748b" font-size="11">أضف قياساً إضافياً</text>'; if(badge) badge.textContent='0.0 كجم'; return; }
-  const ws=e.map(x=>x.weight), minW=Math.min(...ws)-0.5, maxW=Math.max(...ws)+0.5, span=Math.max(0.5,maxW-minW);
-  const pts=e.map((x,i)=>`${16+(i/(e.length-1))*288},${72-((x.weight-minW)/span)*54}`);
+  const ws=e.map(x=>x.weight), minW=Math.min.apply(null,ws)-0.5, maxW=Math.max.apply(null,ws)+0.5, span=Math.max(0.5,maxW-minW);
+  const pts=e.map((x,i)=>(16+(i/(e.length-1))*288)+','+(72-((x.weight-minW)/span)*54));
   const delta=(ws[ws.length-1]-ws[0]).toFixed(1);
-  if(badge){ badge.textContent=`${delta>0?'+':''}${delta} كجم`; badge.className=`text-[10px] font-black ${parseFloat(delta)<=0?'text-emerald-400':'text-gold'}`; }
-  svg.innerHTML=`<polyline fill="none" stroke="#06b6d4" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="${pts.join(' ')}"/>${pts.map((p,i)=>{ const [x,y]=p.split(','); return `<circle cx="${x}" cy="${y}" r="3.5" fill="#fbbf24"/><text x="${x}" y="86" text-anchor="middle" fill="#94a3b8" font-size="8">${e[i].weight}</text>`; }).join('')}`;
+  if(badge){ badge.textContent=(parseFloat(delta)>0?'+':'')+delta+' كجم'; badge.className='text-[10px] font-black '+(parseFloat(delta)<=0?'text-emerald-400':'text-gold'); }
+  svg.innerHTML='<polyline fill="none" stroke="#06b6d4" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="'+pts.join(' ')+'"/>'
+    + pts.map((p,i)=>{ const xy=p.split(','); return '<circle cx="'+xy[0]+'" cy="'+xy[1]+'" r="3.5" fill="#fbbf24"/><text x="'+xy[0]+'" y="86" text-anchor="middle" fill="#94a3b8" font-size="8">'+e[i].weight+'</text>'; }).join('');
 }
 
 function renderExercisePrLog() {
   const c=document.getElementById('exercisePrLogContainer'), b=document.getElementById('prCountBadge'); if(!c) return;
-  const all=WORKOUT_DAYS.flatMap(d=>d.exercises);
-  const rows=all.map(ex=>{ const h=state.exerciseHistory[ex.id]||[]; if(!h.length) return null; const best=Math.max(...h.map(x=>x.weight)); return {ex,best,latest:h[0],delta:(h[0].weight-(h[1]?.weight??best)).toFixed(1)}; }).filter(Boolean);
-  if(b) b.textContent=`${rows.length} PR`;
+  const all=WORKOUT_DAYS.reduce((arr,d)=>arr.concat(d.exercises),[]);
+  const rows=all.map(ex=>{
+    const h=state.exerciseHistory[ex.id]||[]; if(!h.length) return null;
+    const best=Math.max.apply(null,h.map(x=>x.weight));
+    const prev=h[1]?h[1].weight:best;
+    return {ex:ex,best:best,latest:h[0],delta:(h[0].weight-prev).toFixed(1)};
+  }).filter(Boolean);
+  if(b) b.textContent=rows.length+' PR';
   if(!rows.length){ c.innerHTML='<p class="text-xs text-gray-500 text-center py-3">سجّل وزناً لأي تمرين ليظهر هنا.</p>'; return; }
-  c.innerHTML=rows.map(r=>`<div class="bg-obsidian rounded-xl p-2.5 border border-gray-800 flex items-center justify-between gap-2 text-xs"><div><p class="font-bold text-white">${r.ex.name}</p><p class="text-[10px] text-gray-400">${r.latest.date} • RIR ${r.latest.rir}</p></div><div class="text-left"><span class="font-black text-gold">${r.best} كجم</span><span class="block text-[10px] ${parseFloat(r.delta)>=0?'text-emerald-400':'text-red-400'}">${parseFloat(r.delta)>0?'+':''}${r.delta}</span></div></div>`).join('');
+  c.innerHTML=rows.map(r=>'<div class="bg-obsidian rounded-xl p-2.5 border border-gray-800 flex items-center justify-between gap-2 text-xs"><div><p class="font-bold text-white">'+r.ex.name+'</p><p class="text-[10px] text-gray-400">'+r.latest.date+' • RIR '+r.latest.rir+'</p></div><div class="text-left"><span class="font-black text-gold">'+r.best+' كجم</span><span class="block text-[10px] '+(parseFloat(r.delta)>=0?'text-emerald-400':'text-red-400')+'">'+(parseFloat(r.delta)>0?'+':'')+r.delta+'</span></div></div>').join('');
 }
 
 function renderMeasurementsLog() {
-  document.getElementById('measurementsLog').innerHTML=state.measurementsLog.map(m=>`<div class="flex items-center justify-between bg-obsidian px-3 py-1.5 rounded-lg border border-gray-800 text-xs gap-2 flex-wrap"><span class="text-gray-400">${m.date}</span><span class="font-bold text-white">${m.weight} كجم</span><span class="font-bold text-cyan">${m.bf}%</span><span class="text-[10px] text-gray-300">خصر ${m.waist||'-'} | ذراع ${m.arm||'-'}</span></div>`).join('');
+  const c=document.getElementById('measurementsLog'); if(!c) return;
+  c.innerHTML=state.measurementsLog.map(m=>'<div class="flex items-center justify-between bg-obsidian px-3 py-1.5 rounded-lg border border-gray-800 text-xs gap-2 flex-wrap"><span class="text-gray-400">'+m.date+'</span><span class="font-bold text-white">'+m.weight+' كجم</span><span class="font-bold text-cyan">'+m.bf+'%</span><span class="text-[10px] text-gray-300">خصر '+(m.waist||'-')+' | ذراع '+(m.arm||'-')+'</span></div>').join('');
 }
 
 function renderAll() {
@@ -997,13 +965,28 @@ function renderAll() {
   renderProgressPhotos(); searchEgyptPrices(); if(state.mealPlan) generateMealPlan();
 }
 
-// Init
-window.onload = function() {
-  initPWA(); renderAll();
-  document.addEventListener('keydown', e => { if(e.key==='Escape'){ closeCoachDrawer(); closeConfirmModal(); } });
-  // Pre-fill last known measurement
-  const w=document.getElementById('inputWeight'); if(w) w.placeholder=state.weight;
-};
+document.getElementById('modalConfirmBtn').addEventListener('click',()=>{
+  if(pendingConfirmAction==='newDay'){
+    const key=new Date().toISOString().slice(0,10);
+    const done=Object.values(state.questsDone).filter(Boolean).length;
+    state.dailyHistory[key]={ quests:done, protein:getDailyProteinTotal(), water:state.waterMl };
+    if(done>=3) state.streak++;
+    state.questsDone={}; state.mealsDone={}; state.extraProtein=0; state.waterMl=0; state.exercisesDone={};
+    showToast('☀️ يوم جديد!');
+  } else if(pendingConfirmAction==='factoryReset'){
+    state=structuredClone(defaultState); showToast('🧹 تم التصفير');
+  } else {
+    state.exercisesDone={}; state.bossDefeated=false; state.questsDone={}; state.mealsDone={}; state.extraProtein=0; state.waterMl=0;
+    showToast('🔥 أسبوع جديد!');
+  }
+  saveState(); renderAll(); closeConfirmModal();
+});
+
+window.addEventListener('load', function() {
+  initPWA();
+  renderAll();
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape'){ closeCoachDrawer(); closeConfirmModal(); } });
+});
 </script>
 </body>
 </html>
